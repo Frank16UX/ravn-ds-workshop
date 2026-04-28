@@ -1,0 +1,114 @@
+/**
+ * Global stylesheet loaded by Storybook (.storybook/preview.ts)
+ * and consumers of the library (import 'ds-starter/styles/global.css').
+ *
+ * ─────────────────────────────────────────────────────────────────
+ * PICK ONE TOKEN PIPELINE — NOT BOTH
+ * ─────────────────────────────────────────────────────────────────
+ * This project supports two mutually exclusive token sources:
+ *
+ *   A) Style Dictionary  → compiles JSON in src/tokens/source/ into
+ *                          src/styles/tokens.css + typography.css
+ *   B) Tokens SOT plugin → drops raw CSS files into src/tokens/raw/
+ *                          which are imported as-is
+ *
+ * The active branch below is (B) Tokens SOT. To switch, run:
+ *   pnpm tokens:switch sd      # use Style Dictionary
+ *   pnpm tokens:switch sot     # use Tokens SOT (default)
+ * See README → "Switching token pipeline".
+ */
+
+/* ── (A) Style Dictionary path — DISABLED ───────────────────────── */
+
+/*
+@import './tokens.css';
+@import './typography.css';
+*/
+
+/* ── (B) Tokens SOT path — ACTIVE ─────────────────────────
+ *
+ * theme-light.css and theme-dark.css are imported from
+ * src/styles/generated/, NOT src/tokens/raw/. The raw files are
+ * owned by the Tokens SOT plugin (re-exported on every sync) and
+ * unconditionally write to :root — which would mean the dark file
+ * always wins. scripts/wrap-theme.mjs wraps them into a hybrid
+ * theming strategy: explicit [data-theme] attribute wins, OS
+ * preference is the fallback. Run `pnpm tokens:sync` after every
+ * Tokens SOT re-export to regenerate them.
+ */
+@import url('../tokens/raw/primitives.css');
+@import url('./generated/theme-light.css');
+@import url('./generated/theme-dark.css');
+@import url('../tokens/raw/typography.css');
+@import url('../tokens/raw/text-styles.css');
+@import url('../tokens/raw/spacing.css');
+@import url('../tokens/raw/radius.css');
+@import url('../tokens/raw/shadow.css');
+@import url('../tokens/raw/blur.css');
+@import url('../tokens/raw/breakpoints.css');
+@import url('../tokens/raw/focus.css');
+
+/* Font-face declarations. */
+@font-face {
+  font-family: Inter;
+  src: url('../assets/fonts/Inter-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url('../assets/fonts/Inter-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url('../assets/fonts/Inter-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url('../assets/fonts/Inter-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url('../assets/fonts/Inter-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Minimal reset. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
