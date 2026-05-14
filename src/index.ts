@@ -6,4 +6,5 @@
  *   export * from './tokens';
  *   export * from './components/atoms/Button';
  */
-export {};
+export * from './components/atoms/Button';
+export * from './components/atoms/Chip';

@@ -1,9 +1,11 @@
 :root {
+
   /* typography */
-  --font-family: Inter;
+  --font-family: DM Sans;
   --font-extra-bold: 800;
   --font-bold: 700;
   --font-semi-bold: 600;
   --font-medium: 500;
   --font-regular: 400;
+
 }

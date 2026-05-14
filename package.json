@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "license": "UNLICENSED",
-  "packageManager": "pnpm@10.33.0",
+  "packageManager": "pnpm@11.1.1",
   "engines": {
     "node": ">=22"
   },
@@ -35,6 +35,7 @@
     "access": "restricted"
   },
   "scripts": {
+    "preinstall": "npx only-allow pnpm",
     "dev": "pnpm tokens:sync && storybook dev -p 6060",
     "tokens:build": "node scripts/build-tokens.mjs",
     "tokens:watch": "node --watch-path=src/tokens/source scripts/build-tokens.mjs",
@@ -68,9 +69,11 @@
     "@eslint/js": "^10.0.1",
     "@storybook/addon-a11y": "^10.3.5",
     "@storybook/addon-docs": "^10.3.5",
+    "@storybook/react": "^10.3.5",
     "@storybook/react-vite": "^10.3.5",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
     "@types/node": "^25.6.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -95,7 +98,8 @@
     "vitest": "^4.1.4"
   },
   "dependencies": {
-    "@gravity-ui/icons": "^2.18.0"
+    "@gravity-ui/icons": "^2.18.0",
+    "react-aria-components": "^1.17.0"
   },
   "repository": {
     "type": "git",

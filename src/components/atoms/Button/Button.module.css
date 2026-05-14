@@ -1,0 +1,172 @@
+/* ── Base ───────────────────────────────────────────────────────── */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: var(--border-width) solid var(--btn-border, transparent);
+  border-radius: var(--btn-radius, var(--radius-full));
+  background-color: var(--btn-bg, transparent);
+  color: var(--btn-color, var(--foreground-default));
+  cursor: pointer;
+  outline: none;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease,
+    transform 150ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.button:hover:not([data-disabled]) {
+  background-color: var(--btn-bg-hover, var(--btn-bg, transparent));
+  color: var(--btn-color-hover, var(--btn-color, var(--foreground-default)));
+  border-color: var(--btn-border-hover, var(--btn-border, transparent));
+}
+
+.button:active:not([data-disabled]) {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+.button[data-focus-visible] {
+  outline: var(--ring-focus-width) solid var(--focus-ring-color);
+  outline-offset: var(--ring-offset-width);
+}
+
+.button[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Sizes (Figma: sm=32, md=36, lg=40) ─────────────────────────── */
+
+.button--sm {
+  composes: text-button-sm from global;
+  height: 32px;
+  min-width: 64px;
+  padding-inline: var(--space-3);
+}
+
+.button--md {
+  composes: text-button-base from global;
+  height: 36px;
+  min-width: 80px;
+  padding-inline: var(--space-4);
+}
+
+.button--lg {
+  composes: text-button-base from global;
+  height: 40px;
+  min-width: 96px;
+  padding-inline: var(--space-5);
+}
+
+.button--icon-only.button--sm {
+  min-width: 32px;
+  width: 32px;
+  padding-inline: 0;
+}
+
+.button--icon-only.button--md {
+  min-width: 36px;
+  width: 36px;
+  padding-inline: 0;
+}
+
+.button--icon-only.button--lg {
+  min-width: 40px;
+  width: 40px;
+  padding-inline: 0;
+}
+
+/* ── Radius ─────────────────────────────────────────────────────── */
+
+.button[data-radius="none"] { border-radius: var(--radius-none); }
+.button[data-radius="sm"]   { border-radius: var(--radius-sm); }
+.button[data-radius="md"]   { border-radius: var(--radius-md); }
+.button[data-radius="lg"]   { border-radius: var(--radius-lg); }
+.button[data-radius="full"] { border-radius: var(--radius-full); }
+
+/* ── Variant: primary (accent solid) ────────────────────────────── */
+
+.button[data-variant="primary"] {
+  --btn-bg: var(--accent-default);
+  --btn-bg-hover: var(--accent-hover);
+  --btn-color: var(--accent-foreground);
+  --btn-border: transparent;
+}
+
+/* ── Variant: secondary (accent soft) ───────────────────────────── */
+
+.button[data-variant="secondary"] {
+  --btn-bg: var(--accent-soft);
+  --btn-bg-hover: var(--accent-soft-hover);
+  --btn-color: var(--accent-soft-foreground);
+  --btn-border: transparent;
+}
+
+/* ── Variant: tertiary (neutral filled) ─────────────────────────── */
+
+.button[data-variant="tertiary"] {
+  --btn-bg: var(--default-default);
+  --btn-bg-hover: var(--default-hover);
+  --btn-color: var(--default-foreground);
+  --btn-border: transparent;
+}
+
+/* ── Variant: outline ───────────────────────────────────────────── */
+
+.button[data-variant="outline"] {
+  --btn-bg: transparent;
+  --btn-bg-hover: var(--surface-secondary);
+  --btn-color: var(--foreground-default);
+  --btn-border: var(--border);
+  --btn-border-hover: var(--border);
+}
+
+/* ── Variant: ghost ─────────────────────────────────────────────── */
+
+.button[data-variant="ghost"] {
+  --btn-bg: transparent;
+  --btn-bg-hover: var(--surface-secondary);
+  --btn-color: var(--foreground-default);
+  --btn-border: transparent;
+}
+
+/* ── Variant: danger (solid) ────────────────────────────────────── */
+
+.button[data-variant="danger"] {
+  --btn-bg: var(--danger-default);
+  --btn-bg-hover: var(--danger-hover);
+  --btn-color: var(--danger-foreground);
+  --btn-border: transparent;
+}
+
+/* ── Variant: dangerSoft ────────────────────────────────────────── */
+
+.button[data-variant="dangerSoft"] {
+  --btn-bg: var(--danger-soft);
+  --btn-bg-hover: var(--danger-soft-hover);
+  --btn-color: var(--danger-default);
+  --btn-border: transparent;
+}
+
+/* ── Inner elements ─────────────────────────────────────────────── */
+
+.button__start,
+.button__end {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.button__label {
+  flex: 0 1 auto;
+}

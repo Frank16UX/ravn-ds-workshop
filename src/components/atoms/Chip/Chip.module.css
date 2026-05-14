@@ -1,0 +1,173 @@
+/* ── Base ───────────────────────────────────────────────────────── */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: var(--border-width) solid var(--chip-border, transparent);
+  background-color: var(--chip-bg, transparent);
+  color: var(--chip-color, var(--foreground-default));
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Sizes ──────────────────────────────────────────────────────── */
+
+.chip--sm {
+  composes: text-body-xs-medium from global;
+  height: 20px;
+  padding-inline: var(--space-1-5);
+  border-radius: var(--radius-xl);
+}
+
+.chip--md {
+  composes: text-body-xs-medium from global;
+  height: 24px;
+  padding-inline: var(--space-1-5);
+  border-radius: var(--radius-xl);
+}
+
+.chip--lg {
+  composes: text-body-sm-medium from global;
+  height: 32px;
+  padding-inline: var(--space-2-5);
+  border-radius: var(--radius-2xl);
+}
+
+/* ── Inner elements ─────────────────────────────────────────────── */
+
+.chip__affix {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.chip__affix > svg {
+  width: 1em;
+  height: 1em;
+}
+
+.chip--lg .chip__affix > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.chip--md .chip__affix > svg,
+.chip--sm .chip__affix > svg {
+  width: 12px;
+  height: 12px;
+}
+
+.chip__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ── Primary (solid filled with type color) ─────────────────────── */
+
+.chip[data-variant="primary"][data-type="default"] {
+  --chip-bg: var(--default-default);
+  --chip-color: var(--default-foreground);
+}
+
+.chip[data-variant="primary"][data-type="accent"] {
+  --chip-bg: var(--accent-default);
+  --chip-color: var(--accent-foreground);
+}
+
+.chip[data-variant="primary"][data-type="success"] {
+  --chip-bg: var(--success-default);
+  --chip-color: var(--success-foreground);
+}
+
+.chip[data-variant="primary"][data-type="warning"] {
+  --chip-bg: var(--warning-default);
+  --chip-color: var(--warning-foreground);
+}
+
+.chip[data-variant="primary"][data-type="danger"] {
+  --chip-bg: var(--danger-default);
+  --chip-color: var(--danger-foreground);
+}
+
+/* ── Secondary (neutral gray fill, type-colored text) ───────────── */
+
+.chip[data-variant="secondary"][data-type="default"] {
+  --chip-bg: var(--default-default);
+  --chip-color: var(--foreground-default);
+}
+
+.chip[data-variant="secondary"][data-type="accent"] {
+  --chip-bg: var(--default-default);
+  --chip-color: var(--accent-default);
+}
+
+.chip[data-variant="secondary"][data-type="success"] {
+  --chip-bg: var(--default-default);
+  --chip-color: var(--success-default);
+}
+
+.chip[data-variant="secondary"][data-type="warning"] {
+  --chip-bg: var(--default-default);
+  --chip-color: var(--warning-default);
+}
+
+.chip[data-variant="secondary"][data-type="danger"] {
+  --chip-bg: var(--default-default);
+  --chip-color: var(--danger-default);
+}
+
+/* ── Tertiary (text-only, transparent bg) ───────────────────────── */
+
+.chip[data-variant="tertiary"][data-type="default"] {
+  --chip-bg: transparent;
+  --chip-color: var(--foreground-default);
+}
+
+.chip[data-variant="tertiary"][data-type="accent"] {
+  --chip-bg: transparent;
+  --chip-color: var(--accent-default);
+}
+
+.chip[data-variant="tertiary"][data-type="success"] {
+  --chip-bg: transparent;
+  --chip-color: var(--success-default);
+}
+
+.chip[data-variant="tertiary"][data-type="warning"] {
+  --chip-bg: transparent;
+  --chip-color: var(--warning-default);
+}
+
+.chip[data-variant="tertiary"][data-type="danger"] {
+  --chip-bg: transparent;
+  --chip-color: var(--danger-default);
+}
+
+/* ── Soft (tinted bg, solid type color text) ────────────────────── */
+
+.chip[data-variant="soft"][data-type="default"] {
+  --chip-bg: var(--default-default);
+  --chip-color: var(--default-foreground);
+}
+
+.chip[data-variant="soft"][data-type="accent"] {
+  --chip-bg: var(--accent-soft);
+  --chip-color: var(--accent-default);
+}
+
+.chip[data-variant="soft"][data-type="success"] {
+  --chip-bg: var(--success-soft);
+  --chip-color: var(--success-default);
+}
+
+.chip[data-variant="soft"][data-type="warning"] {
+  --chip-bg: var(--warning-soft);
+  --chip-color: var(--warning-default);
+}
+
+.chip[data-variant="soft"][data-type="danger"] {
+  --chip-bg: var(--danger-soft);
+  --chip-color: var(--danger-default);
+}
