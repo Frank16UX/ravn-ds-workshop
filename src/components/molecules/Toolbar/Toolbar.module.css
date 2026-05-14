@@ -1,0 +1,13 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background-color: var(--surface-default);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.root[aria-orientation='vertical'] {
+  flex-direction: column;
+}

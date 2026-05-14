@@ -1,0 +1,86 @@
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--surface-default);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--foreground-default);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.heading {
+  composes: text-body-base-medium from global;
+  margin: 0;
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--foreground-default);
+  cursor: pointer;
+  outline: none;
+  font-size: 16px;
+}
+
+.navButton[data-hovered] {
+  background-color: var(--surface-secondary);
+}
+
+.grid {
+  border-collapse: collapse;
+}
+
+.weekday {
+  composes: text-body-xs from global;
+  color: var(--foreground-muted);
+  text-align: center;
+  padding-bottom: var(--space-1-5);
+}
+
+.cell {
+  composes: text-body-sm from global;
+  width: var(--space-9);
+  height: var(--space-9);
+  text-align: center;
+  border-radius: var(--radius-full);
+  color: var(--foreground-default);
+  cursor: pointer;
+  outline: none;
+}
+
+.cell[data-hovered] {
+  background-color: var(--surface-secondary);
+}
+
+.cell[data-selected] {
+  background-color: var(--accent-default);
+  color: var(--accent-foreground);
+}
+
+.cell[data-outside-month] {
+  color: var(--foreground-muted);
+  opacity: 0.4;
+}
+
+.cell[data-disabled] {
+  opacity: var(--disabled-opacity, 0.5);
+  cursor: not-allowed;
+}
+
+.cell[data-focus-visible] {
+  box-shadow: var(--focus-ring);
+}

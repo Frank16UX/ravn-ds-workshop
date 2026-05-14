@@ -1,0 +1,90 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  width: 100%;
+}
+
+.trigger {
+  composes: text-text-field-base from global;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  height: var(--space-10);
+  padding: 0 var(--space-3);
+  background-color: var(--field-background);
+  color: var(--field-foreground);
+  border: var(--field-border-width) solid var(--field-border);
+  border-radius: var(--field-radius);
+  outline: none;
+  cursor: pointer;
+  font-family: var(--font-family);
+  text-align: left;
+  transition: background-color 100ms ease;
+}
+
+.trigger[data-hovered] {
+  background-color: var(--field-background-hover);
+}
+
+.trigger[data-focus-visible] {
+  box-shadow: var(--focus-ring-field);
+  background-color: var(--field-background-focus);
+}
+
+.trigger[data-disabled] {
+  opacity: var(--disabled-opacity, 0.5);
+  cursor: not-allowed;
+}
+
+.chevron {
+  color: var(--foreground-muted);
+  flex-shrink: 0;
+}
+
+.popover {
+  background-color: var(--surface-default);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 15%);
+  outline: none;
+  min-width: var(--trigger-width);
+  z-index: 60;
+}
+
+.listbox {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-1);
+  max-height: 240px;
+  overflow-y: auto;
+  outline: none;
+}
+
+.item {
+  composes: text-body-sm from global;
+  display: flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--foreground-default);
+  cursor: pointer;
+  outline: none;
+}
+
+.item[data-hovered],
+.item[data-focused] {
+  background-color: var(--surface-secondary);
+}
+
+.item[data-selected] {
+  background-color: var(--accent-soft);
+  color: var(--accent-soft-foreground);
+}
+
+.item[data-disabled] {
+  opacity: var(--disabled-opacity, 0.5);
+  cursor: not-allowed;
+}

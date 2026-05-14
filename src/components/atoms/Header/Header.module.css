@@ -1,0 +1,20 @@
+.root {
+  margin: 0;
+  color: var(--foreground-default);
+}
+
+.level1 {
+  composes: text-heading-1 from global;
+}
+
+.level2 {
+  composes: text-heading-2 from global;
+}
+
+.level3 {
+  composes: text-heading-3 from global;
+}
+
+.level4 {
+  composes: text-heading-4 from global;
+}

@@ -1,0 +1,31 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  width: 100%;
+}
+
+.labels {
+  composes: text-body-xs from global;
+  display: flex;
+  justify-content: space-between;
+  color: var(--foreground-muted);
+}
+
+.value {
+  color: var(--foreground-default);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  height: var(--space-2);
+  background-color: var(--surface-secondary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background-color: var(--accent-default);
+  border-radius: inherit;
+}

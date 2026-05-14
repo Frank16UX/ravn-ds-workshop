@@ -1,0 +1,144 @@
+.root {
+  composes: text-button-base from global;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--space-10);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  border: var(--border-width-control) solid transparent;
+  background-color: var(--button-bg, transparent);
+  color: var(--button-fg, currentcolor);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  transition:
+    background-color 100ms ease,
+    transform 250ms ease,
+    box-shadow 100ms ease;
+
+  /* token defaults */
+  --button-bg: transparent;
+  --button-bg-hover: var(--button-bg);
+  --button-bg-pressed: var(--button-bg-hover);
+  --button-fg: currentcolor;
+}
+
+.root[data-size='sm'] {
+  height: var(--space-9);
+  padding: 0 var(--space-3);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.root[data-size='lg'] {
+  height: var(--space-11);
+  padding: 0 var(--space-5);
+}
+
+.root[data-icon-only] {
+  width: var(--space-10);
+  padding: 0;
+}
+
+.root[data-icon-only][data-size='sm'] {
+  width: var(--space-9);
+}
+
+.root[data-icon-only][data-size='lg'] {
+  width: var(--space-11);
+}
+
+.root[data-full-width] {
+  width: 100%;
+}
+
+/* Variants — set tokens, base rules apply them */
+.root[data-variant='primary'] {
+  --button-bg: var(--accent-default);
+  --button-bg-hover: var(--accent-hover);
+  --button-bg-pressed: var(--accent-hover);
+  --button-fg: var(--accent-foreground);
+}
+
+.root[data-variant='secondary'] {
+  --button-bg: var(--accent-soft);
+  --button-bg-hover: var(--accent-soft-hover);
+  --button-bg-pressed: var(--accent-soft-hover);
+  --button-fg: var(--accent-soft-foreground);
+}
+
+.root[data-variant='tertiary'] {
+  --button-bg: var(--default-default);
+  --button-bg-hover: var(--default-hover);
+  --button-bg-pressed: var(--default-hover);
+  --button-fg: var(--default-foreground);
+}
+
+.root[data-variant='outline'] {
+  --button-bg: transparent;
+  --button-bg-hover: var(--surface-secondary);
+  --button-bg-pressed: var(--surface-secondary);
+  --button-fg: var(--foreground-default);
+
+  border-color: var(--border);
+}
+
+.root[data-variant='ghost'] {
+  --button-bg: transparent;
+  --button-bg-hover: var(--surface-secondary);
+  --button-bg-pressed: var(--surface-secondary);
+  --button-fg: var(--foreground-default);
+}
+
+.root[data-variant='danger'] {
+  --button-bg: var(--danger-default);
+  --button-bg-hover: var(--danger-hover);
+  --button-bg-pressed: var(--danger-hover);
+  --button-fg: var(--danger-foreground);
+}
+
+.root[data-variant='danger-soft'] {
+  --button-bg: var(--danger-soft);
+  --button-bg-hover: var(--danger-soft-hover);
+  --button-bg-pressed: var(--danger-soft-hover);
+  --button-fg: var(--danger-soft-foreground);
+}
+
+/* States (react-aria-components sets these data attrs) */
+.root[data-hovered] {
+  background-color: var(--button-bg-hover);
+}
+
+.root[data-pressed] {
+  background-color: var(--button-bg-pressed);
+  transform: scale(0.97);
+}
+
+.root[data-focus-visible] {
+  box-shadow: var(--focus-ring);
+}
+
+.root[data-disabled] {
+  opacity: var(--disabled-opacity, 0.5);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.root[data-pending] {
+  cursor: progress;
+}
+
+.root :global(svg) {
+  flex-shrink: 0;
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.root[data-size='sm'] :global(svg) {
+  width: var(--space-4);
+  height: var(--space-4);
+}

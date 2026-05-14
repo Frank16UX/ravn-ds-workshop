@@ -31,6 +31,8 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      // Component prop interfaces frequently re-export an upstream type so consumers can extend.
+      '@typescript-eslint/no-empty-object-type': 'off',
     },
   },
   {

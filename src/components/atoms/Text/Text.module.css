@@ -1,0 +1,67 @@
+.root {
+  margin: 0;
+}
+
+.heading1 {
+  composes: text-heading-1 from global;
+}
+
+.heading2 {
+  composes: text-heading-2 from global;
+}
+
+.heading3 {
+  composes: text-heading-3 from global;
+}
+
+.heading4 {
+  composes: text-heading-4 from global;
+}
+
+.bodyBase {
+  composes: text-body-base from global;
+}
+
+.bodyBaseMedium {
+  composes: text-body-base-medium from global;
+}
+
+.bodySm {
+  composes: text-body-sm from global;
+}
+
+.bodySmMedium {
+  composes: text-body-sm-medium from global;
+}
+
+.bodyXs {
+  composes: text-body-xs from global;
+}
+
+.bodyXsMedium {
+  composes: text-body-xs-medium from global;
+}
+
+.root[data-color='default'] {
+  color: var(--foreground-default);
+}
+
+.root[data-color='muted'] {
+  color: var(--foreground-muted);
+}
+
+.root[data-color='accent'] {
+  color: var(--accent-default);
+}
+
+.root[data-color='success'] {
+  color: var(--success-default);
+}
+
+.root[data-color='warning'] {
+  color: var(--warning-default);
+}
+
+.root[data-color='danger'] {
+  color: var(--danger-default);
+}

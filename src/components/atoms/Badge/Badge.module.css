@@ -1,0 +1,81 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-4);
+  height: var(--space-4);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-full);
+  background-color: var(--accent-default);
+  color: var(--accent-foreground);
+  font-family: var(--font-family);
+  font-size: 10px;
+  line-height: 1;
+  font-weight: var(--font-semi-bold);
+  border: 2px solid var(--background-default);
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.badge[data-variant='dot'] {
+  min-width: var(--space-2-5);
+  width: var(--space-2-5);
+  height: var(--space-2-5);
+  padding: 0;
+}
+
+.badge[data-placement='top-right'] {
+  top: 0;
+  right: 0;
+  transform: translate(40%, -40%);
+}
+
+.badge[data-placement='top-left'] {
+  top: 0;
+  left: 0;
+  transform: translate(-40%, -40%);
+}
+
+.badge[data-placement='bottom-right'] {
+  bottom: 0;
+  right: 0;
+  transform: translate(40%, 40%);
+}
+
+.badge[data-placement='bottom-left'] {
+  bottom: 0;
+  left: 0;
+  transform: translate(-40%, 40%);
+}
+
+.badge[data-color='default'] {
+  background-color: var(--default-default);
+  color: var(--default-foreground);
+}
+
+.badge[data-color='success'] {
+  background-color: var(--success-default);
+  color: var(--success-foreground);
+}
+
+.badge[data-color='warning'] {
+  background-color: var(--warning-default);
+  color: var(--warning-foreground);
+}
+
+.badge[data-color='danger'] {
+  background-color: var(--danger-default);
+  color: var(--danger-foreground);
+}
+
+.badge[data-invisible] {
+  opacity: 0;
+  pointer-events: none;
+}

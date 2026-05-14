@@ -1,0 +1,39 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-full);
+  color: var(--foreground-muted);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 100ms ease;
+}
+
+.root[data-size='sm'] {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.root[data-size='lg'] {
+  width: var(--space-9);
+  height: var(--space-9);
+}
+
+.root svg {
+  width: 16px;
+  height: 16px;
+}
+
+.root[data-hovered] {
+  background-color: var(--surface-secondary);
+  color: var(--foreground-default);
+}
+
+.root[data-focus-visible] {
+  box-shadow: var(--focus-ring);
+}

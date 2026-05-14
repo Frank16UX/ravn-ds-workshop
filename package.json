@@ -95,7 +95,9 @@
     "vitest": "^4.1.4"
   },
   "dependencies": {
-    "@gravity-ui/icons": "^2.18.0"
+    "@gravity-ui/icons": "^2.18.0",
+    "@react-aria/utils": "^3.34.0",
+    "react-aria-components": "^1.17.0"
   },
   "repository": {
     "type": "git",

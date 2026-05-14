@@ -1,0 +1,11 @@
+.root {
+  composes: text-body-xs from global;
+  padding: var(--space-1-5) var(--space-2-5);
+  background-color: var(--background-inverse);
+  color: var(--accent-foreground);
+  border-radius: var(--radius-sm);
+  max-width: 220px;
+  z-index: 100;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+}

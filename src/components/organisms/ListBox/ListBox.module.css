@@ -1,0 +1,32 @@
+.root {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-1);
+  background-color: var(--surface-default);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  outline: none;
+}
+
+.item {
+  composes: text-body-sm from global;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--foreground-default);
+  cursor: pointer;
+  outline: none;
+}
+
+.item[data-hovered],
+.item[data-focused] {
+  background-color: var(--surface-secondary);
+}
+
+.item[data-selected] {
+  background-color: var(--accent-soft);
+  color: var(--accent-soft-foreground);
+}
+
+.section {
+  padding-top: var(--space-1);
+}

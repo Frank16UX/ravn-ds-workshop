@@ -1,0 +1,4 @@
+.root {
+  composes: text-body-xs from global;
+  color: var(--danger-default);
+}

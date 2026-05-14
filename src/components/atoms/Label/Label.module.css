@@ -1,0 +1,6 @@
+.root {
+  composes: text-body-sm-medium from global;
+  display: inline-block;
+  color: var(--foreground-default);
+  margin-bottom: var(--space-1);
+}
