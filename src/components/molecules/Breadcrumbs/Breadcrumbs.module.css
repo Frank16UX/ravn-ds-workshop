@@ -1,0 +1,38 @@
+.root {
+  composes: text-body-sm from global;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--foreground-muted);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.item:not(:last-child)::after {
+  content: '/';
+  color: var(--foreground-muted);
+  margin-left: var(--space-1);
+}
+
+.item :global(a) {
+  color: var(--foreground-muted);
+  text-decoration: none;
+}
+
+.item :global(a):hover {
+  color: var(--foreground-default);
+  text-decoration: underline;
+}
+
+.item[data-current] {
+  color: var(--foreground-default);
+  font-weight: var(--font-medium);
+}

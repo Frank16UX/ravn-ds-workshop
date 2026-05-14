@@ -1,0 +1,38 @@
+.root {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-secondary);
+  border-radius: var(--radius-md);
+  isolation: isolate;
+}
+
+.root::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--surface-tertiary) 50%,
+    transparent 100%
+  );
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.root[data-loaded] {
+  background-color: transparent;
+}
+
+.root[data-loaded]::after {
+  display: none;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}

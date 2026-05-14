@@ -1,0 +1,41 @@
+.root {
+  composes: text-text-field-base from global;
+  display: block;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--field-background);
+  color: var(--field-foreground);
+  border: var(--field-border-width) solid var(--field-border);
+  border-radius: var(--field-radius);
+  outline: none;
+  font-family: var(--font-family);
+  resize: vertical;
+  min-height: var(--space-20);
+  transition:
+    background-color 100ms ease,
+    border-color 100ms ease,
+    box-shadow 100ms ease;
+}
+
+.root::placeholder {
+  color: var(--field-placeholder);
+}
+
+.root:hover {
+  background-color: var(--field-background-hover);
+}
+
+.root:focus,
+.root[data-focus-visible] {
+  background-color: var(--field-background-focus);
+  box-shadow: var(--focus-ring-field);
+}
+
+.root[data-invalid] {
+  border-color: var(--danger-default);
+}
+
+.root[data-disabled] {
+  opacity: var(--disabled-opacity, 0.5);
+  cursor: not-allowed;
+}

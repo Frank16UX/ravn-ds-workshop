@@ -1,0 +1,36 @@
+.root {
+  composes: text-body-xs-medium from global;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-secondary);
+  color: var(--foreground-default);
+  white-space: nowrap;
+}
+
+.root[data-size='sm'] {
+  padding: 0 var(--space-1-5);
+  font-size: 11px;
+}
+
+.root[data-color='accent'] {
+  background-color: var(--accent-soft);
+  color: var(--accent-soft-foreground);
+}
+
+.root[data-color='success'] {
+  background-color: var(--success-soft);
+  color: var(--success-soft-foreground);
+}
+
+.root[data-color='warning'] {
+  background-color: var(--warning-soft);
+  color: var(--warning-soft-foreground);
+}
+
+.root[data-color='danger'] {
+  background-color: var(--danger-soft);
+  color: var(--danger-soft-foreground);
+}

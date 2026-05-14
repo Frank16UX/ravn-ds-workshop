@@ -1,0 +1,53 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  z-index: 50;
+}
+
+.modal {
+  background-color: var(--surface-default);
+  color: var(--surface-foreground);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 20%);
+  width: 100%;
+  max-width: 420px;
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  outline: none;
+}
+
+.title {
+  composes: text-heading-4 from global;
+  margin: 0;
+  color: var(--foreground-default);
+}
+
+.modal[data-color='warning'] .title {
+  color: var(--warning-default);
+}
+
+.modal[data-color='danger'] .title {
+  color: var(--danger-default);
+}
+
+.body {
+  composes: text-body-base from global;
+  color: var(--foreground-muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}

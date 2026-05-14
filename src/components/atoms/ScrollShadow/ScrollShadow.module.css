@@ -1,0 +1,21 @@
+.root {
+  position: relative;
+  overflow: auto;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black var(--space-3),
+    black calc(100% - var(--space-3)),
+    transparent 100%
+  );
+}
+
+.root[data-orientation='horizontal'] {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--space-3),
+    black calc(100% - var(--space-3)),
+    transparent 100%
+  );
+}

@@ -1,0 +1,36 @@
+.root {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.root[data-orientation='vertical'] {
+  flex-direction: column;
+}
+
+.root[data-attached] {
+  gap: 0;
+}
+
+.root[data-attached] :global(> *) {
+  border-radius: 0;
+}
+
+.root[data-attached][data-orientation='horizontal'] :global(> *:first-child) {
+  border-top-left-radius: var(--radius-full);
+  border-bottom-left-radius: var(--radius-full);
+}
+
+.root[data-attached][data-orientation='horizontal'] :global(> *:last-child) {
+  border-top-right-radius: var(--radius-full);
+  border-bottom-right-radius: var(--radius-full);
+}
+
+.root[data-attached][data-orientation='vertical'] :global(> *:first-child) {
+  border-top-left-radius: var(--radius-md);
+  border-top-right-radius: var(--radius-md);
+}
+
+.root[data-attached][data-orientation='vertical'] :global(> *:last-child) {
+  border-bottom-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+}

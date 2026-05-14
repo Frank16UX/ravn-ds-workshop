@@ -1,0 +1,16 @@
+.root {
+  composes: text-body-xs-medium from global;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-5);
+  height: var(--space-5);
+  padding: 0 var(--space-1-5);
+  background-color: var(--surface-secondary);
+  color: var(--foreground-default);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+  white-space: nowrap;
+  vertical-align: baseline;
+}

@@ -1,0 +1,92 @@
+.root {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--accent-soft);
+  color: var(--accent-soft-foreground);
+}
+
+.root[data-variant='solid'] {
+  background-color: var(--accent-default);
+  color: var(--accent-foreground);
+}
+
+.root[data-variant='outline'] {
+  background-color: transparent;
+  border: var(--border-width) solid var(--accent-default);
+  color: var(--foreground-default);
+}
+
+.root[data-color='success'] {
+  background-color: var(--success-soft);
+  color: var(--success-soft-foreground);
+}
+
+.root[data-color='success'][data-variant='solid'] {
+  background-color: var(--success-default);
+  color: var(--success-foreground);
+}
+
+.root[data-color='success'][data-variant='outline'] {
+  background-color: transparent;
+  border-color: var(--success-default);
+}
+
+.root[data-color='warning'] {
+  background-color: var(--warning-soft);
+  color: var(--warning-soft-foreground);
+}
+
+.root[data-color='warning'][data-variant='solid'] {
+  background-color: var(--warning-default);
+  color: var(--warning-foreground);
+}
+
+.root[data-color='warning'][data-variant='outline'] {
+  background-color: transparent;
+  border-color: var(--warning-default);
+}
+
+.root[data-color='danger'] {
+  background-color: var(--danger-soft);
+  color: var(--danger-soft-foreground);
+}
+
+.root[data-color='danger'][data-variant='solid'] {
+  background-color: var(--danger-default);
+  color: var(--danger-foreground);
+}
+
+.root[data-color='danger'][data-variant='outline'] {
+  background-color: transparent;
+  border-color: var(--danger-default);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.title {
+  composes: text-body-base-medium from global;
+}
+
+.body {
+  composes: text-body-sm from global;
+}
+
+.action {
+  flex-shrink: 0;
+  align-self: center;
+}
