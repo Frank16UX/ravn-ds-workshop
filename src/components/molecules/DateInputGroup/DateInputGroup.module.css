@@ -1,0 +1,25 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.label {
+  composes: text-body-sm-medium from global;
+  color: var(--foreground-default);
+}
+
+.fields {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.description {
+  composes: text-body-xs from global;
+  color: var(--foreground-muted);
+}
+
+.error {
+  composes: text-body-xs from global;
+  color: var(--danger-default);
+}

@@ -1,0 +1,30 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-default);
+}
+
+.root[data-color='success'] { color: var(--success-default); }
+.root[data-color='warning'] { color: var(--warning-default); }
+.root[data-color='danger'] { color: var(--danger-default); }
+
+.svg {
+  transition: stroke-dashoffset 200ms ease;
+}
+
+.svg[data-indeterminate] {
+  animation: progress-circle-spin 1s linear infinite;
+}
+
+.value {
+  composes: text-body-xs-medium from global;
+  position: absolute;
+  color: var(--foreground-default);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes progress-circle-spin {
+  to { transform: rotate(360deg); }
+}

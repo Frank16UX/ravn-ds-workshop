@@ -1,0 +1,5 @@
+.root {
+  composes: text-body-sm from global;
+  margin: 0;
+  color: var(--danger-default);
+}

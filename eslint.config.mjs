@@ -11,6 +11,7 @@ export default tseslint.config(
       'storybook-static/**',
       'coverage/**',
       'node_modules/**',
+      '.claude/**',
       'src/styles/tokens.css',
       'src/styles/tokens.ts',
     ],

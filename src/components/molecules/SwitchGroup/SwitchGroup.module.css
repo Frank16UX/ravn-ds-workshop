@@ -1,0 +1,21 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  composes: text-body-sm-medium from global;
+  color: var(--foreground-default);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.root[data-orientation='horizontal'] .items {
+  flex-direction: row;
+  gap: var(--space-4);
+}

@@ -1,0 +1,10 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--surface-default);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-lg);
+  width: max-content;
+}

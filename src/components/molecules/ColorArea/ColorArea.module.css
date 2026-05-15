@@ -1,0 +1,23 @@
+.root {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-md);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 30%);
+  background-color: var(--color);
+  outline: none;
+}
+
+.thumb[data-focus-visible] {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 30%),
+    var(--focus-ring);
+}

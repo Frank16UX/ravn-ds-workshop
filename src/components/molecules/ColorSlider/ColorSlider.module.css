@@ -1,0 +1,38 @@
+.root[data-orientation='horizontal'] {
+  width: 200px;
+}
+
+.root[data-orientation='vertical'] {
+  height: 200px;
+}
+
+.track {
+  position: relative;
+  border-radius: var(--radius-full);
+}
+
+.root[data-orientation='horizontal'] .track {
+  height: 12px;
+}
+
+.root[data-orientation='vertical'] .track {
+  width: 12px;
+  height: 100%;
+}
+
+.thumb {
+  width: 16px;
+  height: 16px;
+  top: 50%;
+  border-radius: var(--radius-full);
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 30%);
+  background-color: var(--color);
+  outline: none;
+}
+
+.thumb[data-focus-visible] {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 30%),
+    var(--focus-ring);
+}

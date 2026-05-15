@@ -1,0 +1,75 @@
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--surface-default);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--foreground-default);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heading {
+  composes: text-body-base-medium from global;
+  margin: 0;
+}
+
+.navButton {
+  width: var(--space-7);
+  height: var(--space-7);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  outline: none;
+}
+
+.navButton[data-hovered] {
+  background-color: var(--surface-secondary);
+}
+
+.grid {
+  border-collapse: collapse;
+}
+
+.weekday {
+  composes: text-body-xs from global;
+  color: var(--foreground-muted);
+  text-align: center;
+  padding-bottom: var(--space-1);
+}
+
+.cell {
+  composes: text-body-sm from global;
+  width: var(--space-9);
+  height: var(--space-9);
+  text-align: center;
+  outline: none;
+  cursor: pointer;
+}
+
+.cell[data-hovered] {
+  background-color: var(--surface-secondary);
+}
+
+.cell[data-selected] {
+  background-color: var(--accent-soft);
+  color: var(--accent-soft-foreground);
+}
+
+.cell[data-selection-start],
+.cell[data-selection-end] {
+  background-color: var(--accent-default);
+  color: var(--accent-foreground);
+  border-radius: var(--radius-full);
+}
+
+.cell[data-outside-month] {
+  opacity: 0.4;
+}
