@@ -11,8 +11,10 @@ import {
 import { composeRenderPropsClassName } from '../../../utils/composeRenderPropsClassName';
 import classes from './Autocomplete.module.css';
 
-export interface AutocompleteProps<T extends object>
-  extends Omit<AriaComboBoxProps<T>, 'children' | 'defaultFilter'> {
+export interface AutocompleteProps<T extends object> extends Omit<
+  AriaComboBoxProps<T>,
+  'children' | 'defaultFilter'
+> {
   children?: React.ReactNode;
   filter?: AriaComboBoxProps<T>['defaultFilter'];
 }

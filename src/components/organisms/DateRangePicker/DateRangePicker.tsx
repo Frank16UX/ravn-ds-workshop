@@ -20,8 +20,10 @@ import {
 import { composeRenderPropsClassName } from '../../../utils/composeRenderPropsClassName';
 import classes from './DateRangePicker.module.css';
 
-export interface DateRangePickerProps<T extends DateValue>
-  extends Omit<AriaDateRangePickerProps<T>, 'children'> {
+export interface DateRangePickerProps<T extends DateValue> extends Omit<
+  AriaDateRangePickerProps<T>,
+  'children'
+> {
   children?: React.ReactNode;
 }
 
@@ -50,9 +52,13 @@ function DateRangePickerInner<T extends DateValue>(
         <Dialog className={classes.dialog}>
           <RangeCalendar className={classes.calendar}>
             <header className={classes.calendarHeader}>
-              <Button slot="previous" className={classes.navButton}>‹</Button>
+              <Button slot="previous" className={classes.navButton}>
+                ‹
+              </Button>
               <Heading className={classes.heading} />
-              <Button slot="next" className={classes.navButton}>›</Button>
+              <Button slot="next" className={classes.navButton}>
+                ›
+              </Button>
             </header>
             <CalendarGrid className={classes.grid}>
               <CalendarGridHeader>

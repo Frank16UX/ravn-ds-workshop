@@ -1,8 +1,5 @@
 import { forwardRef } from 'react';
-import {
-  Input as AriaInput,
-  type InputProps as AriaInputProps,
-} from 'react-aria-components';
+import { Input as AriaInput, type InputProps as AriaInputProps } from 'react-aria-components';
 import { composeRenderPropsClassName } from '../../../utils/composeRenderPropsClassName';
 import classes from './Input.module.css';
 

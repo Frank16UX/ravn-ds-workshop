@@ -4,8 +4,7 @@ import classes from './Alert.module.css';
 export type AlertColor = 'info' | 'success' | 'warning' | 'danger';
 export type AlertVariant = 'solid' | 'soft' | 'outline';
 
-export interface AlertProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   color?: AlertColor;
   variant?: AlertVariant;
   title?: React.ReactNode;
@@ -37,16 +36,7 @@ const DefaultIcons: Record<AlertColor, React.ReactNode> = {
 };
 
 export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
-  {
-    color = 'info',
-    variant = 'soft',
-    title,
-    icon,
-    action,
-    className,
-    children,
-    ...rest
-  },
+  { color = 'info', variant = 'soft', title, icon, action, className, children, ...rest },
   ref,
 ) {
   return (

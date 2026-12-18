@@ -12,17 +12,18 @@ export interface ColorSwatchProps extends AriaColorSwatchProps {
   size?: ColorSwatchSize;
 }
 
-export const ColorSwatch = forwardRef<HTMLDivElement, ColorSwatchProps>(
-  function ColorSwatch({ size = 'md', className, ...rest }, ref) {
-    return (
-      <AriaColorSwatch
-        ref={ref}
-        data-size={size}
-        className={composeRenderPropsClassName(className, classes.root)}
-        {...rest}
-      />
-    );
-  },
-);
+export const ColorSwatch = forwardRef<HTMLDivElement, ColorSwatchProps>(function ColorSwatch(
+  { size = 'md', className, ...rest },
+  ref,
+) {
+  return (
+    <AriaColorSwatch
+      ref={ref}
+      data-size={size}
+      className={composeRenderPropsClassName(className, classes.root)}
+      {...rest}
+    />
+  );
+});
 
 ColorSwatch.displayName = 'ColorSwatch';

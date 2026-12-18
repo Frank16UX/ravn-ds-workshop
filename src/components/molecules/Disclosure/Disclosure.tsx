@@ -15,17 +15,18 @@ import classes from './Disclosure.module.css';
 
 export interface DisclosureProps extends AriaDisclosureProps {}
 
-const DisclosureRoot = forwardRef<HTMLDivElement, DisclosureProps>(
-  function Disclosure({ className, ...rest }, ref) {
-    return (
-      <AriaDisclosure
-        ref={ref}
-        className={composeRenderPropsClassName(className, classes.root)}
-        {...rest}
-      />
-    );
-  },
-);
+const DisclosureRoot = forwardRef<HTMLDivElement, DisclosureProps>(function Disclosure(
+  { className, ...rest },
+  ref,
+) {
+  return (
+    <AriaDisclosure
+      ref={ref}
+      className={composeRenderPropsClassName(className, classes.root)}
+      {...rest}
+    />
+  );
+});
 DisclosureRoot.displayName = 'Disclosure';
 
 export const DisclosureTrigger = forwardRef<HTMLButtonElement, ButtonProps>(

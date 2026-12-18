@@ -34,10 +34,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
             </div>
           ) : null}
           <div className={classes.track}>
-            <div
-              className={classes.fill}
-              style={{ width: `${percentage ?? 0}%` }}
-            />
+            <div className={classes.fill} style={{ width: `${percentage ?? 0}%` }} />
           </div>
         </>
       )}

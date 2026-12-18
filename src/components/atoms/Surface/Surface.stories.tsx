@@ -25,7 +25,9 @@ export const Levels: Story = {
   args: {},
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: 280 }}>
-      <Surface level="default" bordered>Default</Surface>
+      <Surface level="default" bordered>
+        Default
+      </Surface>
       <Surface level="secondary">Secondary</Surface>
       <Surface level="tertiary">Tertiary</Surface>
     </div>

@@ -12,10 +12,7 @@ export interface ToggleButtonGroupProps extends AriaToggleButtonGroupProps {
 }
 
 export const ToggleButtonGroup = forwardRef<HTMLDivElement, ToggleButtonGroupProps>(
-  function ToggleButtonGroup(
-    { orientation = 'horizontal', attached, className, ...rest },
-    ref,
-  ) {
+  function ToggleButtonGroup({ orientation = 'horizontal', attached, className, ...rest }, ref) {
     return (
       <AriaToggleButtonGroup
         ref={ref}

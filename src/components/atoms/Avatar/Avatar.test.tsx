@@ -14,9 +14,6 @@ describe('Avatar', () => {
 
     render(<Avatar src={src} alt="Frank Perez" />);
 
-    expect(screen.getByRole('img', { name: 'Frank Perez' })).toHaveAttribute(
-      'src',
-      src,
-    );
+    expect(screen.getByRole('img', { name: 'Frank Perez' })).toHaveAttribute('src', src);
   });
 });

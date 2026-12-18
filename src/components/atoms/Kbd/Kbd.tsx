@@ -10,11 +10,7 @@ export const Kbd = forwardRef<HTMLElement, KbdProps>(function Kbd(
   ref,
 ) {
   return (
-    <kbd
-      ref={ref}
-      className={[classes.root, className].filter(Boolean).join(' ')}
-      {...rest}
-    >
+    <kbd ref={ref} className={[classes.root, className].filter(Boolean).join(' ')} {...rest}>
       {children}
     </kbd>
   );

@@ -25,12 +25,11 @@ export interface BookingFormValues {
   notes: string;
 }
 
-export interface DemoBookingPageProps
-  extends Omit<
-    React.HTMLAttributes<HTMLDivElement>,
-    /* `onDurationChange` shadows the DOM media event of the same name. */
-    'onSubmit' | 'onDurationChange'
-  > {
+export interface DemoBookingPageProps extends Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  /* `onDurationChange` shadows the DOM media event of the same name. */
+  'onSubmit' | 'onDurationChange'
+> {
   /** Organisation or host shown above the event title. */
   organizer?: string;
   /** Event title. */
@@ -122,8 +121,7 @@ export const DemoBookingPage = forwardRef<HTMLDivElement, DemoBookingPageProps>(
       notes: '',
     });
 
-    const fallbackDuration =
-      defaultSelectedDuration ?? durationOptions[0]?.id ?? '';
+    const fallbackDuration = defaultSelectedDuration ?? durationOptions[0]?.id ?? '';
     const [internalDuration, setInternalDuration] = useState(fallbackDuration);
     const activeDuration = selectedDuration ?? internalDuration;
 
@@ -131,21 +129,12 @@ export const DemoBookingPage = forwardRef<HTMLDivElement, DemoBookingPageProps>(
       setValues((current) => ({ ...current, [field]: value }));
 
     return (
-      <div
-        ref={ref}
-        className={[classes.page, className].filter(Boolean).join(' ')}
-        {...rest}
-      >
+      <div ref={ref} className={[classes.page, className].filter(Boolean).join(' ')} {...rest}>
         <section className={classes.card} aria-label={`Book ${eventTitle}`}>
           <div className={classes.elements}>
             <div className={classes.summary}>
               <div className={classes.identity}>
-                <Avatar
-                  className={classes.avatar}
-                  src={avatarSrc}
-                  name={organizer}
-                  size="sm"
-                />
+                <Avatar className={classes.avatar} src={avatarSrc} name={organizer} size="sm" />
                 <div className={classes.heading}>
                   <div>
                     <Text variant="body-xs-medium" color="muted">
@@ -164,12 +153,8 @@ export const DemoBookingPage = forwardRef<HTMLDivElement, DemoBookingPageProps>(
                       <br />
                       {timeRange}
                     </DetailRow>
-                    <DetailRow icon={<Clock width={16} height={16} />}>
-                      {duration}
-                    </DetailRow>
-                    <DetailRow icon={<Video width={16} height={16} />}>
-                      {platform}
-                    </DetailRow>
+                    <DetailRow icon={<Clock width={16} height={16} />}>{duration}</DetailRow>
+                    <DetailRow icon={<Video width={16} height={16} />}>{platform}</DetailRow>
                     <DetailRow
                       icon={<Globe width={16} height={16} />}
                       trailing={
@@ -209,11 +194,7 @@ export const DemoBookingPage = forwardRef<HTMLDivElement, DemoBookingPageProps>(
             </div>
 
             <div className={classes.form}>
-              <TextField
-                isRequired
-                value={values.name}
-                onChange={setField('name')}
-              >
+              <TextField isRequired value={values.name} onChange={setField('name')}>
                 <Label className={classes.label}>
                   Your name
                   <span className={classes.required} aria-hidden="true">
@@ -223,23 +204,14 @@ export const DemoBookingPage = forwardRef<HTMLDivElement, DemoBookingPageProps>(
                 <Input variant="secondary" inputSize="sm" placeholder="John" />
               </TextField>
 
-              <TextField
-                isRequired
-                type="email"
-                value={values.email}
-                onChange={setField('email')}
-              >
+              <TextField isRequired type="email" value={values.email} onChange={setField('email')}>
                 <Label className={classes.label}>
                   Your email
                   <span className={classes.required} aria-hidden="true">
                     *
                   </span>
                 </Label>
-                <Input
-                  variant="secondary"
-                  inputSize="sm"
-                  placeholder="name@email.com"
-                />
+                <Input variant="secondary" inputSize="sm" placeholder="name@email.com" />
               </TextField>
 
               <TextField value={values.notes} onChange={setField('notes')}>
@@ -249,21 +221,11 @@ export const DemoBookingPage = forwardRef<HTMLDivElement, DemoBookingPageProps>(
 
               <Text variant="body-xs" className={classes.legal}>
                 By proceeding you agree to our{' '}
-                <Link
-                  className={classes.legalLink}
-                  href={termsHref}
-                  size="sm"
-                  underline="hover"
-                >
+                <Link className={classes.legalLink} href={termsHref} size="sm" underline="hover">
                   Terms
                 </Link>{' '}
                 and{' '}
-                <Link
-                  className={classes.legalLink}
-                  href={privacyHref}
-                  size="sm"
-                  underline="hover"
-                >
+                <Link className={classes.legalLink} href={privacyHref} size="sm" underline="hover">
                   Privacy Policy
                 </Link>
                 .

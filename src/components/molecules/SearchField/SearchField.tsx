@@ -8,16 +8,17 @@ import classes from './SearchField.module.css';
 
 export interface SearchFieldProps extends AriaSearchFieldProps {}
 
-export const SearchField = forwardRef<HTMLDivElement, SearchFieldProps>(
-  function SearchField({ className, ...rest }, ref) {
-    return (
-      <AriaSearchField
-        ref={ref}
-        className={composeRenderPropsClassName(className, classes.root)}
-        {...rest}
-      />
-    );
-  },
-);
+export const SearchField = forwardRef<HTMLDivElement, SearchFieldProps>(function SearchField(
+  { className, ...rest },
+  ref,
+) {
+  return (
+    <AriaSearchField
+      ref={ref}
+      className={composeRenderPropsClassName(className, classes.root)}
+      {...rest}
+    />
+  );
+});
 
 SearchField.displayName = 'SearchField';

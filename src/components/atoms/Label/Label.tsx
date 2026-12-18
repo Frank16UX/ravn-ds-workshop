@@ -1,8 +1,5 @@
 import { forwardRef } from 'react';
-import {
-  Label as AriaLabel,
-  type LabelProps as AriaLabelProps,
-} from 'react-aria-components';
+import { Label as AriaLabel, type LabelProps as AriaLabelProps } from 'react-aria-components';
 import classes from './Label.module.css';
 
 export interface LabelProps extends AriaLabelProps {}

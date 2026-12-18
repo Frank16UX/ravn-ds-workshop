@@ -11,16 +11,7 @@ export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement>
 }
 
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
-  {
-    size = 'base',
-    underline = 'always',
-    isExternal,
-    className,
-    children,
-    target,
-    rel,
-    ...rest
-  },
+  { size = 'base', underline = 'always', isExternal, className, children, target, rel, ...rest },
   ref,
 ) {
   const externalProps = isExternal

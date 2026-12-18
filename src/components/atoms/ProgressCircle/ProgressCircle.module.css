@@ -6,9 +6,15 @@
   color: var(--accent-default);
 }
 
-.root[data-color='success'] { color: var(--success-default); }
-.root[data-color='warning'] { color: var(--warning-default); }
-.root[data-color='danger'] { color: var(--danger-default); }
+.root[data-color='success'] {
+  color: var(--success-default);
+}
+.root[data-color='warning'] {
+  color: var(--warning-default);
+}
+.root[data-color='danger'] {
+  color: var(--danger-default);
+}
 
 .svg {
   transition: stroke-dashoffset 200ms ease;
@@ -26,5 +32,7 @@
 }
 
 @keyframes progress-circle-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }

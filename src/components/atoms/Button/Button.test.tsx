@@ -20,13 +20,21 @@ describe('Button', () => {
   it('does not call onPress when disabled', async () => {
     const user = userEvent.setup();
     const onPress = vi.fn();
-    render(<Button isDisabled onPress={onPress}>Click</Button>);
+    render(
+      <Button isDisabled onPress={onPress}>
+        Click
+      </Button>,
+    );
     await user.click(screen.getByRole('button'));
     expect(onPress).not.toHaveBeenCalled();
   });
 
   it('applies the correct data attributes for variant and radius', () => {
-    render(<Button variant="secondary" radius="full">Button</Button>);
+    render(
+      <Button variant="secondary" radius="full">
+        Button
+      </Button>,
+    );
     const btn = screen.getByRole('button');
     expect(btn).toHaveAttribute('data-variant', 'secondary');
     expect(btn).toHaveAttribute('data-radius', 'full');
@@ -36,7 +44,7 @@ describe('Button', () => {
     render(
       <Button startContent={<span data-testid="start" />} endContent={<span data-testid="end" />}>
         Button
-      </Button>
+      </Button>,
     );
     expect(screen.getByTestId('start')).toBeInTheDocument();
     expect(screen.getByTestId('end')).toBeInTheDocument();

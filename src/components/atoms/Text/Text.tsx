@@ -24,8 +24,7 @@ export type TextColor =
 
 type AsProp = 'p' | 'span' | 'div' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 
-export interface TextProps
-  extends Omit<React.HTMLAttributes<HTMLElement>, 'color'> {
+export interface TextProps extends Omit<React.HTMLAttributes<HTMLElement>, 'color'> {
   variant?: TextVariant;
   color?: TextColor;
   as?: AsProp;
@@ -53,9 +52,7 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(
     <Tag
       ref={ref as React.Ref<HTMLParagraphElement>}
       data-color={color}
-      className={[classes.root, VARIANT_CLASS[variant], className]
-        .filter(Boolean)
-        .join(' ')}
+      className={[classes.root, VARIANT_CLASS[variant], className].filter(Boolean).join(' ')}
       {...rest}
     >
       {children}

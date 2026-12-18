@@ -15,22 +15,20 @@ export interface ToggleButtonProps extends AriaToggleButtonProps {
   isIconOnly?: boolean;
 }
 
-export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(
-  function ToggleButton(
-    { size = 'md', variant = 'outline', isIconOnly, className, ...rest },
-    ref,
-  ) {
-    return (
-      <AriaToggleButton
-        ref={ref}
-        data-size={size}
-        data-variant={variant}
-        data-icon-only={isIconOnly || undefined}
-        className={composeRenderPropsClassName(className, classes.root)}
-        {...rest}
-      />
-    );
-  },
-);
+export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(function ToggleButton(
+  { size = 'md', variant = 'outline', isIconOnly, className, ...rest },
+  ref,
+) {
+  return (
+    <AriaToggleButton
+      ref={ref}
+      data-size={size}
+      data-variant={variant}
+      data-icon-only={isIconOnly || undefined}
+      className={composeRenderPropsClassName(className, classes.root)}
+      {...rest}
+    />
+  );
+});
 
 ToggleButton.displayName = 'ToggleButton';

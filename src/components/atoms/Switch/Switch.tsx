@@ -1,8 +1,5 @@
 import { forwardRef } from 'react';
-import {
-  Switch as AriaSwitch,
-  type SwitchProps as AriaSwitchProps,
-} from 'react-aria-components';
+import { Switch as AriaSwitch, type SwitchProps as AriaSwitchProps } from 'react-aria-components';
 import { composeRenderPropsClassName } from '../../../utils/composeRenderPropsClassName';
 import classes from './Switch.module.css';
 

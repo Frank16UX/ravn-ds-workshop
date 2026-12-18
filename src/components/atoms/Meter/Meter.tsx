@@ -1,8 +1,5 @@
 import { forwardRef } from 'react';
-import {
-  Meter as AriaMeter,
-  type MeterProps as AriaMeterProps,
-} from 'react-aria-components';
+import { Meter as AriaMeter, type MeterProps as AriaMeterProps } from 'react-aria-components';
 import { composeRenderPropsClassName } from '../../../utils/composeRenderPropsClassName';
 import classes from './Meter.module.css';
 
@@ -16,11 +13,7 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(
   ref,
 ) {
   return (
-    <AriaMeter
-      ref={ref}
-      className={composeRenderPropsClassName(className, classes.root)}
-      {...rest}
-    >
+    <AriaMeter ref={ref} className={composeRenderPropsClassName(className, classes.root)} {...rest}>
       {({ percentage, valueText }) => (
         <>
           {(label || showValue) && (

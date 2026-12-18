@@ -36,7 +36,9 @@ export function TableHeader<T extends object>(props: TableHeaderProps<T>) {
   const { className, ...rest } = props;
   return (
     <AriaTableHeader
-      className={[classes.header, className].filter(Boolean).join(' ') as TableHeaderProps<T>['className']}
+      className={
+        [classes.header, className].filter(Boolean).join(' ') as TableHeaderProps<T>['className']
+      }
       {...rest}
     />
   );
@@ -46,7 +48,9 @@ export function TableBody<T extends object>(props: TableBodyProps<T>) {
   const { className, ...rest } = props;
   return (
     <AriaTableBody
-      className={composeRenderPropsClassName(className, classes.body) as TableBodyProps<T>['className']}
+      className={
+        composeRenderPropsClassName(className, classes.body) as TableBodyProps<T>['className']
+      }
       {...rest}
     />
   );
@@ -62,30 +66,32 @@ export function TableRow<T extends object>(props: RowProps<T>) {
   );
 }
 
-export const TableColumn = forwardRef<HTMLTableCellElement, ColumnProps>(
-  function TableColumn({ className, ...rest }, ref) {
-    return (
-      <AriaColumn
-        ref={ref}
-        className={composeRenderPropsClassName(className, classes.column)}
-        {...rest}
-      />
-    );
-  },
-);
+export const TableColumn = forwardRef<HTMLTableCellElement, ColumnProps>(function TableColumn(
+  { className, ...rest },
+  ref,
+) {
+  return (
+    <AriaColumn
+      ref={ref}
+      className={composeRenderPropsClassName(className, classes.column)}
+      {...rest}
+    />
+  );
+});
 TableColumn.displayName = 'Table.Column';
 
-export const TableCell = forwardRef<HTMLTableCellElement, CellProps>(
-  function TableCell({ className, ...rest }, ref) {
-    return (
-      <AriaCell
-        ref={ref}
-        className={composeRenderPropsClassName(className, classes.cell)}
-        {...rest}
-      />
-    );
-  },
-);
+export const TableCell = forwardRef<HTMLTableCellElement, CellProps>(function TableCell(
+  { className, ...rest },
+  ref,
+) {
+  return (
+    <AriaCell
+      ref={ref}
+      className={composeRenderPropsClassName(className, classes.cell)}
+      {...rest}
+    />
+  );
+});
 TableCell.displayName = 'Table.Cell';
 
 export const Table = Object.assign(TableRoot, {

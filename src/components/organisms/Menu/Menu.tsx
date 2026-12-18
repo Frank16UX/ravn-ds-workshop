@@ -13,43 +13,47 @@ import classes from './Menu.module.css';
 
 export const MenuTrigger = AriaMenuTrigger;
 
-export function MenuRoot<T extends object>(
-  props: React.ComponentProps<typeof AriaMenu<T>>,
-) {
+export function MenuRoot<T extends object>(props: React.ComponentProps<typeof AriaMenu<T>>) {
   const { className, ...rest } = props;
   return (
     <AriaMenu
-      className={composeRenderPropsClassName(className, classes.menu) as React.ComponentProps<typeof AriaMenu<T>>['className']}
+      className={
+        composeRenderPropsClassName(className, classes.menu) as React.ComponentProps<
+          typeof AriaMenu<T>
+        >['className']
+      }
       {...rest}
     />
   );
 }
 
-export const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
-  function MenuItem({ className, ...rest }, ref) {
-    return (
-      <AriaMenuItem
-        ref={ref}
-        className={composeRenderPropsClassName(className, classes.item)}
-        {...rest}
-      />
-    );
-  },
-);
+export const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(function MenuItem(
+  { className, ...rest },
+  ref,
+) {
+  return (
+    <AriaMenuItem
+      ref={ref}
+      className={composeRenderPropsClassName(className, classes.item)}
+      {...rest}
+    />
+  );
+});
 MenuItem.displayName = 'Menu.Item';
 
-export const MenuPopover = forwardRef<HTMLElement, PopoverProps>(
-  function MenuPopover({ className, ...rest }, ref) {
-    return (
-      <Popover
-        ref={ref}
-        offset={6}
-        className={composeRenderPropsClassName(className, classes.popover)}
-        {...rest}
-      />
-    );
-  },
-);
+export const MenuPopover = forwardRef<HTMLElement, PopoverProps>(function MenuPopover(
+  { className, ...rest },
+  ref,
+) {
+  return (
+    <Popover
+      ref={ref}
+      offset={6}
+      className={composeRenderPropsClassName(className, classes.popover)}
+      {...rest}
+    />
+  );
+});
 MenuPopover.displayName = 'Menu.Popover';
 
 export const MenuSeparator = forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(

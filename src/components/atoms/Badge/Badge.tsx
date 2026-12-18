@@ -1,21 +1,11 @@
 import { forwardRef } from 'react';
 import classes from './Badge.module.css';
 
-export type BadgeColor =
-  | 'default'
-  | 'accent'
-  | 'success'
-  | 'warning'
-  | 'danger';
+export type BadgeColor = 'default' | 'accent' | 'success' | 'warning' | 'danger';
 export type BadgeVariant = 'solid' | 'dot';
-export type BadgePlacement =
-  | 'top-right'
-  | 'top-left'
-  | 'bottom-right'
-  | 'bottom-left';
+export type BadgePlacement = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
 
-export interface BadgeProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'content'> {
+export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'content'> {
   color?: BadgeColor;
   variant?: BadgeVariant;
   placement?: BadgePlacement;
@@ -39,11 +29,7 @@ export const Badge = forwardRef<HTMLDivElement, BadgeProps>(function Badge(
   ref,
 ) {
   return (
-    <div
-      ref={ref}
-      className={[classes.wrapper, className].filter(Boolean).join(' ')}
-      {...rest}
-    >
+    <div ref={ref} className={[classes.wrapper, className].filter(Boolean).join(' ')} {...rest}>
       {children}
       <span
         data-color={color}

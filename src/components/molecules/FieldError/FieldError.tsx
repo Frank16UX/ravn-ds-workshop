@@ -8,16 +8,17 @@ import classes from './FieldError.module.css';
 
 export interface FieldErrorProps extends AriaFieldErrorProps {}
 
-export const FieldError = forwardRef<HTMLElement, FieldErrorProps>(
-  function FieldError({ className, ...rest }, ref) {
-    return (
-      <AriaFieldError
-        ref={ref as React.Ref<HTMLDivElement>}
-        className={composeRenderPropsClassName(className, classes.root)}
-        {...rest}
-      />
-    );
-  },
-);
+export const FieldError = forwardRef<HTMLElement, FieldErrorProps>(function FieldError(
+  { className, ...rest },
+  ref,
+) {
+  return (
+    <AriaFieldError
+      ref={ref as React.Ref<HTMLDivElement>}
+      className={composeRenderPropsClassName(className, classes.root)}
+      {...rest}
+    />
+  );
+});
 
 FieldError.displayName = 'FieldError';

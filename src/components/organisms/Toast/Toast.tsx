@@ -24,42 +24,45 @@ export const toastQueue = new ToastQueue<ToastMessage>({
   maxVisibleToasts: 5,
 });
 
-export interface ToastProviderProps
-  extends Omit<ToastRegionProps<ToastMessage>, 'queue' | 'children'> {}
+export interface ToastProviderProps extends Omit<
+  ToastRegionProps<ToastMessage>,
+  'queue' | 'children'
+> {}
 
-export const ToastProvider = forwardRef<HTMLDivElement, ToastProviderProps>(
-  function ToastProvider({ className, ...rest }, ref) {
-    return (
-      <ToastRegion
-        ref={ref}
-        queue={toastQueue}
-        className={composeRenderPropsClassName(className, classes.region)}
-        {...rest}
-      >
-        {({ toast }) => (
-          <ToastPrimitive
-            toast={toast}
-            data-variant={toast.content.variant ?? 'info'}
-            className={classes.toast}
-          >
-            <ToastContent className={classes.content}>
-              <Text slot="title" className={classes.title}>
-                {toast.content.title}
+export const ToastProvider = forwardRef<HTMLDivElement, ToastProviderProps>(function ToastProvider(
+  { className, ...rest },
+  ref,
+) {
+  return (
+    <ToastRegion
+      ref={ref}
+      queue={toastQueue}
+      className={composeRenderPropsClassName(className, classes.region)}
+      {...rest}
+    >
+      {({ toast }) => (
+        <ToastPrimitive
+          toast={toast}
+          data-variant={toast.content.variant ?? 'info'}
+          className={classes.toast}
+        >
+          <ToastContent className={classes.content}>
+            <Text slot="title" className={classes.title}>
+              {toast.content.title}
+            </Text>
+            {toast.content.description ? (
+              <Text slot="description" className={classes.description}>
+                {toast.content.description}
               </Text>
-              {toast.content.description ? (
-                <Text slot="description" className={classes.description}>
-                  {toast.content.description}
-                </Text>
-              ) : null}
-            </ToastContent>
-            <Button slot="close" className={classes.close} aria-label="Close">
-              ×
-            </Button>
-          </ToastPrimitive>
-        )}
-      </ToastRegion>
-    );
-  },
-);
+            ) : null}
+          </ToastContent>
+          <Button slot="close" className={classes.close} aria-label="Close">
+            ×
+          </Button>
+        </ToastPrimitive>
+      )}
+    </ToastRegion>
+  );
+});
 
 ToastProvider.displayName = 'ToastProvider';

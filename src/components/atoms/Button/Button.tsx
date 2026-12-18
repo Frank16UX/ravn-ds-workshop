@@ -39,21 +39,12 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
-  const className = [
-    styles.button,
-    sizeClass[size],
-    isIconOnly ? styles['button--icon-only'] : '',
-  ]
+  const className = [styles.button, sizeClass[size], isIconOnly ? styles['button--icon-only'] : '']
     .filter(Boolean)
     .join(' ');
 
   return (
-    <AriaButton
-      {...props}
-      className={className}
-      data-variant={variant}
-      data-radius={radius}
-    >
+    <AriaButton {...props} className={className} data-variant={variant} data-radius={radius}>
       {startContent && <span className={styles.button__start}>{startContent}</span>}
       {children && <span className={styles.button__label}>{children}</span>}
       {endContent && <span className={styles.button__end}>{endContent}</span>}

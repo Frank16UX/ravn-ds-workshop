@@ -10,8 +10,7 @@ import { Label } from '../../atoms/Label';
 import { composeRenderPropsClassName } from '../../../utils/composeRenderPropsClassName';
 import classes from './Slider.module.css';
 
-export interface SliderProps<T extends number | number[] = number>
-  extends AriaSliderProps<T> {
+export interface SliderProps<T extends number | number[] = number> extends AriaSliderProps<T> {
   label?: React.ReactNode;
   showValue?: boolean;
 }
@@ -34,9 +33,7 @@ function SliderInner<T extends number | number[]>(
       )}
       <SliderTrack className={classes.track}>
         {({ state }) =>
-          state.values.map((_, i) => (
-            <SliderThumb key={i} index={i} className={classes.thumb} />
-          ))
+          state.values.map((_, i) => <SliderThumb key={i} index={i} className={classes.thumb} />)
         }
       </SliderTrack>
     </AriaSlider>

@@ -13,21 +13,19 @@ export interface TextareaProps extends AriaTextAreaProps {
   variant?: TextareaVariant;
 }
 
-export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  function Textarea(
-    { className, minRows = 3, rows, variant = 'default', ...rest },
-    ref,
-  ) {
-    return (
-      <AriaTextArea
-        ref={ref}
-        rows={rows ?? minRows}
-        data-variant={variant}
-        className={composeRenderPropsClassName(className, classes.root)}
-        {...rest}
-      />
-    );
-  },
-);
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
+  { className, minRows = 3, rows, variant = 'default', ...rest },
+  ref,
+) {
+  return (
+    <AriaTextArea
+      ref={ref}
+      rows={rows ?? minRows}
+      data-variant={variant}
+      className={composeRenderPropsClassName(className, classes.root)}
+      {...rest}
+    />
+  );
+});
 
 Textarea.displayName = 'Textarea';

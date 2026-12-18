@@ -24,8 +24,12 @@ export const Default: Story = {
         {...args}
         actions={
           <>
-            <Button slot="close" variant="outline">Cancel</Button>
-            <Button slot="close" variant="danger">Delete</Button>
+            <Button slot="close" variant="outline">
+              Cancel
+            </Button>
+            <Button slot="close" variant="danger">
+              Delete
+            </Button>
           </>
         }
       >

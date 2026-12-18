@@ -14,9 +14,7 @@ describe('DemoBookingPage', () => {
       />,
     );
 
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Demo call' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Demo call' })).toBeInTheDocument();
     expect(screen.getByText('RAVN')).toBeInTheDocument();
     expect(screen.getByText('Zoom')).toBeInTheDocument();
     expect(screen.getByText(/Wednesday, June 15, 2025/)).toBeInTheDocument();

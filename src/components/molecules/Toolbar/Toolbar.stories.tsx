@@ -15,9 +15,15 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <Toolbar aria-label="Text formatting">
-      <ToggleButton size="sm" variant="ghost">B</ToggleButton>
-      <ToggleButton size="sm" variant="ghost">I</ToggleButton>
-      <ToggleButton size="sm" variant="ghost">U</ToggleButton>
+      <ToggleButton size="sm" variant="ghost">
+        B
+      </ToggleButton>
+      <ToggleButton size="sm" variant="ghost">
+        I
+      </ToggleButton>
+      <ToggleButton size="sm" variant="ghost">
+        U
+      </ToggleButton>
     </Toolbar>
   ),
 };

@@ -22,9 +22,13 @@ export const Default: Story = {
     <DialogTrigger>
       <Button>Open drawer</Button>
       <Drawer {...args}>
-        <Heading slot="title" style={{ margin: 0 }}>Drawer title</Heading>
+        <Heading slot="title" style={{ margin: 0 }}>
+          Drawer title
+        </Heading>
         <p>Drawer content goes here.</p>
-        <Button slot="close" variant="outline">Close</Button>
+        <Button slot="close" variant="outline">
+          Close
+        </Button>
       </Drawer>
     </DialogTrigger>
   ),

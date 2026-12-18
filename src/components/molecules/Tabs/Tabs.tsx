@@ -14,10 +14,7 @@ import classes from './Tabs.module.css';
 
 export interface TabsProps extends AriaTabsProps {}
 
-const TabsRoot = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
-  { className, ...rest },
-  ref,
-) {
+const TabsRoot = forwardRef<HTMLDivElement, TabsProps>(function Tabs({ className, ...rest }, ref) {
   return (
     <AriaTabs
       ref={ref}
@@ -49,16 +46,9 @@ const TabList = forwardRef(TabListInner) as <T extends object>(
 
 export interface TabProps extends AriaTabProps {}
 
-export const Tab = forwardRef<HTMLDivElement, TabProps>(function Tab(
-  { className, ...rest },
-  ref,
-) {
+export const Tab = forwardRef<HTMLDivElement, TabProps>(function Tab({ className, ...rest }, ref) {
   return (
-    <AriaTab
-      ref={ref}
-      className={composeRenderPropsClassName(className, classes.tab)}
-      {...rest}
-    />
+    <AriaTab ref={ref} className={composeRenderPropsClassName(className, classes.tab)} {...rest} />
   );
 });
 Tab.displayName = 'Tabs.Tab';
