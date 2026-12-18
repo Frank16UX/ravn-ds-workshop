@@ -9,9 +9,11 @@
 .root[data-color='success'] {
   color: var(--success-default);
 }
+
 .root[data-color='warning'] {
   color: var(--warning-default);
 }
+
 .root[data-color='danger'] {
   color: var(--danger-default);
 }

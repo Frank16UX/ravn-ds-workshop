@@ -21,18 +21,23 @@
 .root[data-radius='none'] {
   border-radius: var(--radius-none);
 }
+
 .root[data-radius='sm'] {
   border-radius: var(--radius-sm);
 }
+
 .root[data-radius='md'] {
   border-radius: var(--radius-md);
 }
+
 .root[data-radius='lg'] {
   border-radius: var(--radius-lg);
 }
+
 .root[data-radius='xl'] {
   border-radius: var(--radius-xl);
 }
+
 .root[data-radius='2xl'] {
   border-radius: var(--radius-2xl);
 }
@@ -40,12 +45,15 @@
 .root[data-padding='none'] {
   padding: 0;
 }
+
 .root[data-padding='sm'] {
   padding: var(--space-3);
 }
+
 .root[data-padding='md'] {
   padding: var(--space-4);
 }
+
 .root[data-padding='lg'] {
   padding: var(--space-6);
 }

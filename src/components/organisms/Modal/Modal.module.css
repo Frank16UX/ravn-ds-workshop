@@ -25,9 +25,11 @@
 .modal[data-size='sm'] {
   max-width: 360px;
 }
+
 .modal[data-size='lg'] {
   max-width: 640px;
 }
+
 .modal[data-size='xl'] {
   max-width: 840px;
 }
