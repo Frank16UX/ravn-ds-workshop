@@ -7,19 +7,22 @@ import { composeRenderPropsClassName } from '../../../utils/composeRenderPropsCl
 import classes from './Input.module.css';
 
 export type InputSize = 'sm' | 'md' | 'lg';
+export type InputVariant = 'default' | 'secondary';
 
 export interface InputProps extends AriaInputProps {
   inputSize?: InputSize;
+  variant?: InputVariant;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { inputSize = 'md', className, ...rest },
+  { inputSize = 'md', variant = 'default', className, ...rest },
   ref,
 ) {
   return (
     <AriaInput
       ref={ref}
       data-size={inputSize}
+      data-variant={variant}
       className={composeRenderPropsClassName(className, classes.root)}
       {...rest}
     />

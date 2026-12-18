@@ -31,6 +31,20 @@
   box-shadow: var(--focus-ring-field);
 }
 
+/* Filled variant — sits on a tinted surface instead of the default white field. */
+.root[data-variant='secondary'] {
+  background-color: var(--default-default);
+}
+
+.root[data-variant='secondary']:hover {
+  background-color: var(--default-hover);
+}
+
+.root[data-variant='secondary']:focus,
+.root[data-variant='secondary'][data-focus-visible] {
+  background-color: var(--default-default);
+}
+
 .root[data-invalid] {
   border-color: var(--danger-default);
 }
