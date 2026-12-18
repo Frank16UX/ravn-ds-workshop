@@ -12,14 +12,7 @@ export interface SurfaceProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const Surface = forwardRef<HTMLDivElement, SurfaceProps>(function Surface(
-  {
-    level = 'default',
-    padding = 'md',
-    bordered,
-    radius = 'lg',
-    className,
-    ...rest
-  },
+  { level = 'default', padding = 'md', bordered, radius = 'lg', className, ...rest },
   ref,
 ) {
   return (

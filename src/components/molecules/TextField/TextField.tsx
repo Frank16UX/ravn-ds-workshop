@@ -8,16 +8,17 @@ import classes from './TextField.module.css';
 
 export interface TextFieldProps extends AriaTextFieldProps {}
 
-export const TextField = forwardRef<HTMLDivElement, TextFieldProps>(
-  function TextField({ className, ...rest }, ref) {
-    return (
-      <AriaTextField
-        ref={ref}
-        className={composeRenderPropsClassName(className, classes.root)}
-        {...rest}
-      />
-    );
-  },
-);
+export const TextField = forwardRef<HTMLDivElement, TextFieldProps>(function TextField(
+  { className, ...rest },
+  ref,
+) {
+  return (
+    <AriaTextField
+      ref={ref}
+      className={composeRenderPropsClassName(className, classes.root)}
+      {...rest}
+    />
+  );
+});
 
 TextField.displayName = 'TextField';

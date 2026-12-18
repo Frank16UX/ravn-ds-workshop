@@ -1,0 +1,157 @@
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: var(--space-4);
+  background-color: var(--background-default);
+}
+
+.card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+
+  /* Figma card is 770px; --breakpoints-md (768px) is the closest token. */
+  max-width: var(--breakpoints-md);
+  padding: var(--space-6);
+  border-radius: var(--radius-2xl);
+  background-color: var(--surface-default);
+  color: var(--surface-foreground);
+  box-shadow: var(--shadow-surface);
+}
+
+/* Stacked by default; splits into the two-column layout once the card is wide
+   enough to hold both panes at the Figma column width (345px each + 32px gap).
+   Container/media query conditions can't resolve var(), so 560px is literal. */
+.elements {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.summary,
+.form {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.summary {
+  gap: var(--space-6);
+}
+
+.form {
+  gap: var(--space-4);
+}
+
+@container (min-width: 560px) {
+  .elements {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+
+  .summary,
+  .form {
+    padding-top: var(--space-8);
+  }
+
+  .form {
+    padding-bottom: var(--space-4);
+  }
+}
+
+/* --- Event summary (left pane) --- */
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Avatar has no 32px size step (sm = 28px, md = 40px); the Figma node is 32px. */
+.avatar {
+  width: var(--space-8);
+  height: var(--space-8);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.detailRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--foreground-muted);
+}
+
+.detailRow[data-align='start'] {
+  align-items: flex-start;
+}
+
+.detailIcon {
+  flex-shrink: 0;
+  color: var(--foreground-muted);
+}
+
+.timezoneChevron {
+  flex-shrink: 0;
+  color: var(--foreground-muted);
+}
+
+/* Layout only — the group keeps its own visual treatment. */
+.durations {
+  display: flex;
+  width: 100%;
+}
+
+.durations > * {
+  flex: 1 0 0;
+}
+
+/* --- Booking form (right pane) --- */
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.required {
+  color: var(--danger-default);
+}
+
+.notes {
+  min-height: var(--space-24);
+}
+
+.legal {
+  color: var(--foreground-muted);
+}
+
+.legalLink {
+  color: var(--foreground-default);
+}
+
+/* --- Footer --- */
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}

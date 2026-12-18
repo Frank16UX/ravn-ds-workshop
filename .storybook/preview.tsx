@@ -68,6 +68,7 @@ const preview: Preview = {
           'Atoms',
           'Molecules',
           'Organisms',
+          'Templates',
           '*',
         ],
       },

@@ -19,13 +19,15 @@ export const Default: Story = {
       <Button>Open modal</Button>
       <Modal>
         <Modal.Header>
-          <Heading slot="title" style={{ margin: 0 }}>Modal title</Heading>
+          <Heading slot="title" style={{ margin: 0 }}>
+            Modal title
+          </Heading>
         </Modal.Header>
-        <Modal.Body>
-          This is a modal body. Close with the Escape key.
-        </Modal.Body>
+        <Modal.Body>This is a modal body. Close with the Escape key.</Modal.Body>
         <Modal.Footer>
-          <Button slot="close" variant="outline">Cancel</Button>
+          <Button slot="close" variant="outline">
+            Cancel
+          </Button>
           <Button slot="close">Confirm</Button>
         </Modal.Footer>
       </Modal>

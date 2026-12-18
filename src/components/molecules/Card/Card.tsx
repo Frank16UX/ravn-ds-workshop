@@ -28,11 +28,7 @@ CardRoot.displayName = 'Card';
 export const CardHeader = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   function CardHeader({ className, ...rest }, ref) {
     return (
-      <div
-        ref={ref}
-        className={[classes.header, className].filter(Boolean).join(' ')}
-        {...rest}
-      />
+      <div ref={ref} className={[classes.header, className].filter(Boolean).join(' ')} {...rest} />
     );
   },
 );
@@ -41,37 +37,26 @@ CardHeader.displayName = 'Card.Header';
 export const CardTitle = forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(
   function CardTitle({ className, ...rest }, ref) {
     return (
-      <h3
-        ref={ref}
-        className={[classes.title, className].filter(Boolean).join(' ')}
-        {...rest}
-      />
+      <h3 ref={ref} className={[classes.title, className].filter(Boolean).join(' ')} {...rest} />
     );
   },
 );
 CardTitle.displayName = 'Card.Title';
 
-export const CardDescription = forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
-  function CardDescription({ className, ...rest }, ref) {
-    return (
-      <p
-        ref={ref}
-        className={[classes.description, className].filter(Boolean).join(' ')}
-        {...rest}
-      />
-    );
-  },
-);
+export const CardDescription = forwardRef<
+  HTMLParagraphElement,
+  React.HTMLAttributes<HTMLParagraphElement>
+>(function CardDescription({ className, ...rest }, ref) {
+  return (
+    <p ref={ref} className={[classes.description, className].filter(Boolean).join(' ')} {...rest} />
+  );
+});
 CardDescription.displayName = 'Card.Description';
 
 export const CardContent = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   function CardContent({ className, ...rest }, ref) {
     return (
-      <div
-        ref={ref}
-        className={[classes.content, className].filter(Boolean).join(' ')}
-        {...rest}
-      />
+      <div ref={ref} className={[classes.content, className].filter(Boolean).join(' ')} {...rest} />
     );
   },
 );
@@ -80,11 +65,7 @@ CardContent.displayName = 'Card.Content';
 export const CardFooter = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   function CardFooter({ className, ...rest }, ref) {
     return (
-      <div
-        ref={ref}
-        className={[classes.footer, className].filter(Boolean).join(' ')}
-        {...rest}
-      />
+      <div ref={ref} className={[classes.footer, className].filter(Boolean).join(' ')} {...rest} />
     );
   },
 );

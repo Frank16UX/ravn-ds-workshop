@@ -9,40 +9,38 @@ import {
 import { composeRenderPropsClassName } from '../../../utils/composeRenderPropsClassName';
 import classes from './ListBox.module.css';
 
-export function ListBoxRoot<T extends object>(
-  props: React.ComponentProps<typeof AriaListBox<T>>,
-) {
+export function ListBoxRoot<T extends object>(props: React.ComponentProps<typeof AriaListBox<T>>) {
   const { className, ...rest } = props;
   return (
     <AriaListBox
-      className={composeRenderPropsClassName(className, classes.root) as React.ComponentProps<typeof AriaListBox<T>>['className']}
+      className={
+        composeRenderPropsClassName(className, classes.root) as React.ComponentProps<
+          typeof AriaListBox<T>
+        >['className']
+      }
       {...rest}
     />
   );
 }
 
-export const ListBoxItem = forwardRef<HTMLDivElement, ListBoxItemProps>(
-  function ListBoxItem({ className, ...rest }, ref) {
-    return (
-      <AriaListBoxItem
-        ref={ref}
-        className={composeRenderPropsClassName(className, classes.item)}
-        {...rest}
-      />
-    );
-  },
-);
-ListBoxItem.displayName = 'ListBox.Item';
-
-export function ListBoxSectionWrap<T extends object>(
-  props: ListBoxSectionProps<T>,
+export const ListBoxItem = forwardRef<HTMLDivElement, ListBoxItemProps>(function ListBoxItem(
+  { className, ...rest },
+  ref,
 ) {
-  const { className, ...rest } = props;
   return (
-    <ListBoxSection
-      className={[classes.section, className].filter(Boolean).join(' ')}
+    <AriaListBoxItem
+      ref={ref}
+      className={composeRenderPropsClassName(className, classes.item)}
       {...rest}
     />
+  );
+});
+ListBoxItem.displayName = 'ListBox.Item';
+
+export function ListBoxSectionWrap<T extends object>(props: ListBoxSectionProps<T>) {
+  const { className, ...rest } = props;
+  return (
+    <ListBoxSection className={[classes.section, className].filter(Boolean).join(' ')} {...rest} />
   );
 }
 

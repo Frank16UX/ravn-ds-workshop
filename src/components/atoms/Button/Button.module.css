@@ -88,15 +88,29 @@
 
 /* ── Radius ─────────────────────────────────────────────────────── */
 
-.button[data-radius="none"] { border-radius: var(--radius-none); }
-.button[data-radius="sm"]   { border-radius: var(--radius-sm); }
-.button[data-radius="md"]   { border-radius: var(--radius-md); }
-.button[data-radius="lg"]   { border-radius: var(--radius-lg); }
-.button[data-radius="full"] { border-radius: var(--radius-full); }
+.button[data-radius='none'] {
+  border-radius: var(--radius-none);
+}
+
+.button[data-radius='sm'] {
+  border-radius: var(--radius-sm);
+}
+
+.button[data-radius='md'] {
+  border-radius: var(--radius-md);
+}
+
+.button[data-radius='lg'] {
+  border-radius: var(--radius-lg);
+}
+
+.button[data-radius='full'] {
+  border-radius: var(--radius-full);
+}
 
 /* ── Variant: primary (accent solid) ────────────────────────────── */
 
-.button[data-variant="primary"] {
+.button[data-variant='primary'] {
   --btn-bg: var(--accent-default);
   --btn-bg-hover: var(--accent-hover);
   --btn-color: var(--accent-foreground);
@@ -105,7 +119,7 @@
 
 /* ── Variant: secondary (accent soft) ───────────────────────────── */
 
-.button[data-variant="secondary"] {
+.button[data-variant='secondary'] {
   --btn-bg: var(--accent-soft);
   --btn-bg-hover: var(--accent-soft-hover);
   --btn-color: var(--accent-soft-foreground);
@@ -114,7 +128,7 @@
 
 /* ── Variant: tertiary (neutral filled) ─────────────────────────── */
 
-.button[data-variant="tertiary"] {
+.button[data-variant='tertiary'] {
   --btn-bg: var(--default-default);
   --btn-bg-hover: var(--default-hover);
   --btn-color: var(--default-foreground);
@@ -123,7 +137,7 @@
 
 /* ── Variant: outline ───────────────────────────────────────────── */
 
-.button[data-variant="outline"] {
+.button[data-variant='outline'] {
   --btn-bg: transparent;
   --btn-bg-hover: var(--surface-secondary);
   --btn-color: var(--foreground-default);
@@ -133,7 +147,7 @@
 
 /* ── Variant: ghost ─────────────────────────────────────────────── */
 
-.button[data-variant="ghost"] {
+.button[data-variant='ghost'] {
   --btn-bg: transparent;
   --btn-bg-hover: var(--surface-secondary);
   --btn-color: var(--foreground-default);
@@ -142,7 +156,7 @@
 
 /* ── Variant: danger (solid) ────────────────────────────────────── */
 
-.button[data-variant="danger"] {
+.button[data-variant='danger'] {
   --btn-bg: var(--danger-default);
   --btn-bg-hover: var(--danger-hover);
   --btn-color: var(--danger-foreground);
@@ -151,7 +165,7 @@
 
 /* ── Variant: dangerSoft ────────────────────────────────────────── */
 
-.button[data-variant="dangerSoft"] {
+.button[data-variant='dangerSoft'] {
   --btn-bg: var(--danger-soft);
   --btn-bg-hover: var(--danger-soft-hover);
   --btn-color: var(--danger-default);

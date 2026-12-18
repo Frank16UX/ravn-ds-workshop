@@ -70,7 +70,10 @@ export const Matrix: Story = {
         <div key={variant} style={{ display: 'grid', gap: 12 }}>
           <strong style={{ textTransform: 'capitalize' }}>{variant}</strong>
           {sizes.map((size) => (
-            <div key={size} style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div
+              key={size}
+              style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}
+            >
               <code style={{ width: 24, fontSize: 11, opacity: 0.6 }}>{size}</code>
               {types.map((type) => (
                 <Chip key={type} variant={variant} type={type} size={size}>

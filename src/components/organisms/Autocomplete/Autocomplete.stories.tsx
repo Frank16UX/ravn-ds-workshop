@@ -24,7 +24,9 @@ export const Default: Story = {
         <Popover>
           <ListBox>
             {fruits.map((f) => (
-              <ListBoxItem key={f} id={f}>{f}</ListBoxItem>
+              <ListBoxItem key={f} id={f}>
+                {f}
+              </ListBoxItem>
             ))}
           </ListBox>
         </Popover>

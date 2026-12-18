@@ -84,3 +84,6 @@ export * from './components/organisms/RangeCalendar';
 export * from './components/organisms/Select';
 export * from './components/organisms/Table';
 export * from './components/organisms/Toast';
+
+// Templates
+export * from './components/templates/DemoBookingPage';

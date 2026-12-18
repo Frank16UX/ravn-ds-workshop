@@ -22,9 +22,7 @@ export const Header = forwardRef<HTMLHeadingElement, HeaderProps>(function Heade
   return (
     <Tag
       ref={ref}
-      className={[classes.root, LEVEL_CLASS[level], className]
-        .filter(Boolean)
-        .join(' ')}
+      className={[classes.root, LEVEL_CLASS[level], className].filter(Boolean).join(' ')}
       {...rest}
     >
       {children}

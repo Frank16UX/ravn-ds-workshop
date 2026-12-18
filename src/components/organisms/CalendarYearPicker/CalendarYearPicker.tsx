@@ -1,8 +1,10 @@
 import { forwardRef, useMemo } from 'react';
 import classes from './CalendarYearPicker.module.css';
 
-export interface CalendarYearPickerProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
+export interface CalendarYearPickerProps extends Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  'onChange'
+> {
   value?: number;
   defaultValue?: number;
   onChange?: (year: number) => void;

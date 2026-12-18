@@ -33,12 +33,7 @@ export function Chip({
   const classes = [styles.chip, sizeClass[size], className].filter(Boolean).join(' ');
 
   return (
-    <span
-      {...rest}
-      className={classes}
-      data-variant={variant}
-      data-type={type}
-    >
+    <span {...rest} className={classes} data-variant={variant} data-type={type}>
       {prefix && <span className={styles.chip__affix}>{prefix}</span>}
       {children && <span className={styles.chip__label}>{children}</span>}
       {suffix && <span className={styles.chip__affix}>{suffix}</span>}

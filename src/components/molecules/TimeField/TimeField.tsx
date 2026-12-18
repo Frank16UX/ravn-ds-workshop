@@ -9,8 +9,7 @@ import {
 import { composeRenderPropsClassName } from '../../../utils/composeRenderPropsClassName';
 import classes from './TimeField.module.css';
 
-export interface TimeFieldProps<T extends TimeValue>
-  extends AriaTimeFieldProps<T> {}
+export interface TimeFieldProps<T extends TimeValue> extends AriaTimeFieldProps<T> {}
 
 function TimeFieldInner<T extends TimeValue>(
   { className, children, ...rest }: TimeFieldProps<T>,

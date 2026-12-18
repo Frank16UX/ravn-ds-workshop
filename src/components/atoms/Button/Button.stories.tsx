@@ -77,10 +77,18 @@ export const Radius: Story = {
 export const Disabled: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
-      <Button isDisabled variant="primary">Primary</Button>
-      <Button isDisabled variant="secondary">Secondary</Button>
-      <Button isDisabled variant="outline">Outline</Button>
-      <Button isDisabled variant="danger">Danger</Button>
+      <Button isDisabled variant="primary">
+        Primary
+      </Button>
+      <Button isDisabled variant="secondary">
+        Secondary
+      </Button>
+      <Button isDisabled variant="outline">
+        Outline
+      </Button>
+      <Button isDisabled variant="danger">
+        Danger
+      </Button>
     </div>
   ),
 };

@@ -1,12 +1,7 @@
 import { forwardRef } from 'react';
 import classes from './Tag.module.css';
 
-export type TagColor =
-  | 'default'
-  | 'accent'
-  | 'success'
-  | 'warning'
-  | 'danger';
+export type TagColor = 'default' | 'accent' | 'success' | 'warning' | 'danger';
 export type TagSize = 'sm' | 'md';
 
 export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {

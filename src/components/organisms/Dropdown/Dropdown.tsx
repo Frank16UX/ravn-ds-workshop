@@ -22,11 +22,7 @@ const DropdownRoot = forwardRef<HTMLDivElement, DropdownProps>(function Dropdown
   ref,
 ) {
   return (
-    <div
-      ref={ref}
-      className={[classes.root, className].filter(Boolean).join(' ')}
-      {...rest}
-    >
+    <div ref={ref} className={[classes.root, className].filter(Boolean).join(' ')} {...rest}>
       <MenuTrigger>
         {trigger}
         <Menu.Popover>{children}</Menu.Popover>

@@ -21,10 +21,7 @@ const ModalRoot = forwardRef<HTMLDivElement, ModalProps>(function Modal(
   ref,
 ) {
   return (
-    <ModalOverlay
-      className={composeRenderPropsClassName(undefined, classes.overlay)}
-      {...rest}
-    >
+    <ModalOverlay className={composeRenderPropsClassName(undefined, classes.overlay)} {...rest}>
       <AriaModal
         ref={ref}
         data-size={size}
@@ -47,11 +44,7 @@ ModalRoot.displayName = 'Modal';
 export const ModalHeader = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   function ModalHeader({ className, ...rest }, ref) {
     return (
-      <div
-        ref={ref}
-        className={[classes.header, className].filter(Boolean).join(' ')}
-        {...rest}
-      />
+      <div ref={ref} className={[classes.header, className].filter(Boolean).join(' ')} {...rest} />
     );
   },
 );
@@ -60,11 +53,7 @@ ModalHeader.displayName = 'Modal.Header';
 export const ModalBody = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   function ModalBody({ className, ...rest }, ref) {
     return (
-      <div
-        ref={ref}
-        className={[classes.body, className].filter(Boolean).join(' ')}
-        {...rest}
-      />
+      <div ref={ref} className={[classes.body, className].filter(Boolean).join(' ')} {...rest} />
     );
   },
 );
@@ -73,11 +62,7 @@ ModalBody.displayName = 'Modal.Body';
 export const ModalFooter = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   function ModalFooter({ className, ...rest }, ref) {
     return (
-      <div
-        ref={ref}
-        className={[classes.footer, className].filter(Boolean).join(' ')}
-        {...rest}
-      />
+      <div ref={ref} className={[classes.footer, className].filter(Boolean).join(' ')} {...rest} />
     );
   },
 );

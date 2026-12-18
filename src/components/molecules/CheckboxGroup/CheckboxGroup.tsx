@@ -10,20 +10,18 @@ export interface CheckboxGroupProps extends AriaCheckboxGroupProps {
   orientation?: 'horizontal' | 'vertical';
 }
 
-export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
-  function CheckboxGroup(
-    { orientation = 'vertical', className, ...rest },
-    ref,
-  ) {
-    return (
-      <AriaCheckboxGroup
-        ref={ref}
-        data-orientation={orientation}
-        className={composeRenderPropsClassName(className, classes.root)}
-        {...rest}
-      />
-    );
-  },
-);
+export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function CheckboxGroup(
+  { orientation = 'vertical', className, ...rest },
+  ref,
+) {
+  return (
+    <AriaCheckboxGroup
+      ref={ref}
+      data-orientation={orientation}
+      className={composeRenderPropsClassName(className, classes.root)}
+      {...rest}
+    />
+  );
+});
 
 CheckboxGroup.displayName = 'CheckboxGroup';

@@ -38,11 +38,7 @@ PopoverRoot.displayName = 'Popover';
 export const PopoverContent = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   function PopoverContent({ className, ...rest }, ref) {
     return (
-      <div
-        ref={ref}
-        className={[classes.content, className].filter(Boolean).join(' ')}
-        {...rest}
-      />
+      <div ref={ref} className={[classes.content, className].filter(Boolean).join(' ')} {...rest} />
     );
   },
 );

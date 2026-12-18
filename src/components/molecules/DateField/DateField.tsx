@@ -9,8 +9,7 @@ import {
 import { composeRenderPropsClassName } from '../../../utils/composeRenderPropsClassName';
 import classes from './DateField.module.css';
 
-export interface DateFieldProps<T extends DateValue>
-  extends AriaDateFieldProps<T> {}
+export interface DateFieldProps<T extends DateValue> extends AriaDateFieldProps<T> {}
 
 function DateFieldInner<T extends DateValue>(
   { className, children, ...rest }: DateFieldProps<T>,

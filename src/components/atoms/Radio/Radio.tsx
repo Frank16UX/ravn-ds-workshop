@@ -43,23 +43,21 @@ export interface RadioGroupProps extends AriaRadioGroupProps {
   orientation?: 'horizontal' | 'vertical';
 }
 
-export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
-  function RadioGroup(
-    { orientation = 'vertical', className, children, ...rest },
-    ref,
-  ) {
-    return (
-      <AriaRadioGroup
-        ref={ref}
-        data-orientation={orientation}
-        orientation={orientation}
-        className={composeRenderPropsClassName(className, classes.group)}
-        {...rest}
-      >
-        {children}
-      </AriaRadioGroup>
-    );
-  },
-);
+export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
+  { orientation = 'vertical', className, children, ...rest },
+  ref,
+) {
+  return (
+    <AriaRadioGroup
+      ref={ref}
+      data-orientation={orientation}
+      orientation={orientation}
+      className={composeRenderPropsClassName(className, classes.group)}
+      {...rest}
+    >
+      {children}
+    </AriaRadioGroup>
+  );
+});
 
 RadioGroup.displayName = 'RadioGroup';

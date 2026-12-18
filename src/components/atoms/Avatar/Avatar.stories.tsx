@@ -19,7 +19,7 @@ export const FromName: Story = { args: { name: 'Frank Perez' } };
 
 export const FromImage: Story = {
   args: {
-    src: 'https://i.pravatar.cc/96?img=12',
+    src: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=192&q=80',
     name: 'Frank Perez',
   },
 };

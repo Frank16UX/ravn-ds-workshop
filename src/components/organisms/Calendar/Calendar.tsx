@@ -14,8 +14,7 @@ import {
 import { composeRenderPropsClassName } from '../../../utils/composeRenderPropsClassName';
 import classes from './Calendar.module.css';
 
-export interface CalendarProps<T extends DateValue>
-  extends AriaCalendarProps<T> {}
+export interface CalendarProps<T extends DateValue> extends AriaCalendarProps<T> {}
 
 function CalendarInner<T extends DateValue>(
   { className, ...rest }: CalendarProps<T>,
@@ -28,9 +27,13 @@ function CalendarInner<T extends DateValue>(
       {...rest}
     >
       <header className={classes.header}>
-        <Button slot="previous" className={classes.navButton}>‹</Button>
+        <Button slot="previous" className={classes.navButton}>
+          ‹
+        </Button>
         <Heading className={classes.heading} />
-        <Button slot="next" className={classes.navButton}>›</Button>
+        <Button slot="next" className={classes.navButton}>
+          ›
+        </Button>
       </header>
       <CalendarGrid className={classes.grid}>
         <CalendarGridHeader>

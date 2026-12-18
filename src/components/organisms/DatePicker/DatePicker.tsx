@@ -20,8 +20,10 @@ import {
 import { composeRenderPropsClassName } from '../../../utils/composeRenderPropsClassName';
 import classes from './DatePicker.module.css';
 
-export interface DatePickerProps<T extends DateValue>
-  extends Omit<AriaDatePickerProps<T>, 'children'> {
+export interface DatePickerProps<T extends DateValue> extends Omit<
+  AriaDatePickerProps<T>,
+  'children'
+> {
   children?: React.ReactNode;
 }
 
@@ -46,9 +48,13 @@ function DatePickerInner<T extends DateValue>(
         <Dialog className={classes.dialog}>
           <Calendar className={classes.calendar}>
             <header className={classes.calendarHeader}>
-              <Button slot="previous" className={classes.navButton}>‹</Button>
+              <Button slot="previous" className={classes.navButton}>
+                ‹
+              </Button>
               <Heading className={classes.heading} />
-              <Button slot="next" className={classes.navButton}>›</Button>
+              <Button slot="next" className={classes.navButton}>
+                ›
+              </Button>
             </header>
             <CalendarGrid className={classes.grid}>
               <CalendarGridHeader>

@@ -27,7 +27,9 @@ export const Default: Story = {
         <p style={{ margin: 0 }}>This is the body of the card.</p>
       </Card.Content>
       <Card.Footer>
-        <Button variant="outline" size="sm">Cancel</Button>
+        <Button variant="outline" size="sm">
+          Cancel
+        </Button>
         <Button size="sm">Confirm</Button>
       </Card.Footer>
     </Card>

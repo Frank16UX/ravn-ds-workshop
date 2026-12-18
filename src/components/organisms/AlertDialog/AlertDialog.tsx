@@ -18,30 +18,27 @@ export interface AlertDialogProps extends Omit<ModalOverlayProps, 'children'> {
   children?: React.ReactNode;
 }
 
-export const AlertDialog = forwardRef<HTMLDivElement, AlertDialogProps>(
-  function AlertDialog(
-    { title, color = 'accent', actions, className, children, ...rest },
-    ref,
-  ) {
-    return (
-      <ModalOverlay
-        className={composeRenderPropsClassName(undefined, classes.overlay)}
-        {...rest}
+export const AlertDialog = forwardRef<HTMLDivElement, AlertDialogProps>(function AlertDialog(
+  { title, color = 'accent', actions, className, children, ...rest },
+  ref,
+) {
+  return (
+    <ModalOverlay className={composeRenderPropsClassName(undefined, classes.overlay)} {...rest}>
+      <AriaModal
+        ref={ref}
+        data-color={color}
+        className={composeRenderPropsClassName(className, classes.modal)}
       >
-        <AriaModal
-          ref={ref}
-          data-color={color}
-          className={composeRenderPropsClassName(className, classes.modal)}
-        >
-          <Dialog role="alertdialog" className={classes.dialog}>
-            <Heading slot="title" className={classes.title}>{title}</Heading>
-            {children ? <div className={classes.body}>{children}</div> : null}
-            {actions ? <div className={classes.actions}>{actions}</div> : null}
-          </Dialog>
-        </AriaModal>
-      </ModalOverlay>
-    );
-  },
-);
+        <Dialog role="alertdialog" className={classes.dialog}>
+          <Heading slot="title" className={classes.title}>
+            {title}
+          </Heading>
+          {children ? <div className={classes.body}>{children}</div> : null}
+          {actions ? <div className={classes.actions}>{actions}</div> : null}
+        </Dialog>
+      </AriaModal>
+    </ModalOverlay>
+  );
+});
 
 AlertDialog.displayName = 'AlertDialog';

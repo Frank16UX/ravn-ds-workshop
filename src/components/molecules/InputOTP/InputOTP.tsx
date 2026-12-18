@@ -1,8 +1,10 @@
 import { forwardRef, useCallback, useMemo, useRef, useState } from 'react';
 import classes from './InputOTP.module.css';
 
-export interface InputOTPProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
+export interface InputOTPProps extends Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  'onChange' | 'defaultValue'
+> {
   length?: number;
   value?: string;
   defaultValue?: string;
@@ -26,10 +28,7 @@ export const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(function Input
 ) {
   const [internalValue, setInternalValue] = useState(defaultValue);
   const value = controlledValue ?? internalValue;
-  const slots = useMemo(
-    () => Array.from({ length }, (_, i) => value[i] ?? ''),
-    [length, value],
-  );
+  const slots = useMemo(() => Array.from({ length }, (_, i) => value[i] ?? ''), [length, value]);
   const inputsRef = useRef<Array<HTMLInputElement | null>>([]);
 
   const setValue = useCallback(

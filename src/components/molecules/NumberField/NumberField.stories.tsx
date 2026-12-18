@@ -21,9 +21,13 @@ export const Default: Story = {
       <NumberField defaultValue={1} minValue={0}>
         <Label>Quantity</Label>
         <div style={{ display: 'flex', gap: 4 }}>
-          <Button slot="decrement" variant="outline" size="sm" isIconOnly>−</Button>
+          <Button slot="decrement" variant="outline" size="sm" isIconOnly>
+            −
+          </Button>
           <Input style={{ textAlign: 'center' }} />
-          <Button slot="increment" variant="outline" size="sm" isIconOnly>+</Button>
+          <Button slot="increment" variant="outline" size="sm" isIconOnly>
+            +
+          </Button>
         </div>
       </NumberField>
     </div>
